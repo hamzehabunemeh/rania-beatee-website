@@ -26,7 +26,7 @@
 }
 
 html[lang="ar"] {
-  --f-display: "Amiri", "Cormorant Garamond", serif;
+  --f-display: "El Messiri", "Cormorant Garamond", serif;
   --f-body: "Tajawal", "Jost", Arial, sans-serif;
 }
 
@@ -812,4 +812,12 @@ html[lang="ar"] .closet-tile span { font-style: normal; }
 .form__note, .steps li, .check, .stat__label, .loc__country, .contact__list dt, .contact__k,
 .ba__caption, .ba__soon small, .lead, .service__desc, .loc__note { color: var(--muted); }
 .stat__label, .loc__country, .contact__list dt, .contact__k, .eyebrow { font-weight: 500; }
-@media (min-width: 861px) { .hero__title .rotator { color: #9A7350; } }
+
+/* ---------- Arabic type: El Messiri headings, Tajawal body ---------- */
+html[lang="ar"] body { font-weight: 400; }
+html[lang="ar"] .display, html[lang="ar"] .fill-text { font-weight: 500; }
+html[lang="ar"] .display { line-height: 1.55; }
+html[lang="ar"] .lead, html[lang="ar"] .service__desc, html[lang="ar"] .loc__note,
+html[lang="ar"] .steps li, html[lang="ar"] .check, html[lang="ar"] .form__note { font-weight: 400; }
+.svc-q > span:first-child { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #4A3C3F; font-weight: 500; }
+html[lang="ar"] .svc-q > span:first-child { font-size: 15px; letter-spacing: 0; }
