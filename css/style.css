@@ -11,7 +11,8 @@
   --blush-soft: #F3E9E4;
   --gold: #C9A27E;
   --charcoal: #2A2224;
-  --muted: #7A6C6F;
+  --muted: #5A4B4E;
+  --gold-ink: #7D5C3A;
   --line: rgba(42, 34, 36, .12);
 
   --f-display: "Cormorant Garamond", "Times New Roman", serif;
@@ -36,7 +37,7 @@ body {
   background: var(--ivory);
   color: var(--charcoal);
   font-family: var(--f-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -515,7 +516,7 @@ html[lang="ar"] .ba__tag { letter-spacing: 0; font-size: 13px; }
   pointer-events: none;
 }
 .ba__soon span {
-  font-family: var(--f-display); font-style: italic; font-size: 30px; color: var(--wine); opacity: .55;
+  font-family: var(--f-display); font-style: italic; font-size: 30px; color: var(--wine); opacity: .8;
 }
 html[lang="ar"] .ba__soon span { font-style: normal; }
 .ba__soon small { display: block; font-family: var(--f-body); font-style: normal; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; margin-top: 6px; color: var(--muted); }
@@ -799,3 +800,16 @@ html[lang="ar"] .closet-tile span { font-style: normal; }
 .field label.chip { display: inline-block; }
 .field label.check { display: flex; color: var(--muted); font-size: 15px; }
 .field label.file-drop { display: flex; color: var(--muted); }
+
+/* ---------- Readability: stronger contrast for small text on light backgrounds ---------- */
+.field label { font-weight: 500; color: #4A3C3F; }
+.field input, .field select, .field textarea { border-bottom-color: rgba(42,34,36,.38); }
+.field input::placeholder, .field textarea::placeholder { color: #7A6B6E; opacity: 1; }
+.chip span { border-color: rgba(42,34,36,.28); color: var(--charcoal); }
+.file-drop { border-color: rgba(42,34,36,.38); }
+.svc-group h5, .form legend span { color: var(--gold-ink); font-weight: 500; }
+.service__num { color: var(--gold-ink); }
+.form__note, .steps li, .check, .stat__label, .loc__country, .contact__list dt, .contact__k,
+.ba__caption, .ba__soon small, .lead, .service__desc, .loc__note { color: var(--muted); }
+.stat__label, .loc__country, .contact__list dt, .contact__k, .eyebrow { font-weight: 500; }
+@media (min-width: 861px) { .hero__title .rotator { color: #9A7350; } }
