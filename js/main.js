@@ -286,7 +286,7 @@
       intro.innerHTML = '<div class="intro__mark"></div>';
       var m = $(".intro__mark", intro);
       m.style.letterSpacing = "0";
-      m.style.fontFamily = next === "ar" ? "Amiri, serif" : "Cormorant Garamond, serif";
+      m.style.fontFamily = next === "ar" ? "El Messiri, serif" : "Cormorant Garamond, serif";
       m.style.fontSize = "clamp(28px,5vw,56px)";
       m.innerHTML = '<span style="animation-delay:.05s">' + (next === "ar" ? "أهلاً بكِ" : "Welcome") + "</span>";
       intro.style.transition = "none";
