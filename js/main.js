@@ -164,15 +164,34 @@
      ------------------------------------------------------------------ */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      var t = e.target;
+      /* The portrait frame starts fully clipped, and a fully clipped element
+         never counts as intersecting, so we watch its wrapper instead. */
+      if (t.classList.contains("about__photo")) {
+        var f = t.querySelector(".about__frame");
+        if (f) f.classList.add("is-in");
+      } else {
+        t.classList.add("is-in");
+      }
+      io.unobserve(t);
     });
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   function observeReveals() {
-    $$(".reveal:not(.is-in), .split:not(.is-in), .about__frame:not(.is-in)").forEach(function (el) {
+    $$(".reveal:not(.is-in), .split:not(.is-in)").forEach(function (el) {
       if (el.closest(".hero")) return;
       io.observe(el);
     });
+    $$(".about__photo").forEach(function (el) { io.observe(el); });
   }
+  doc.classList.add("anim-ready");
+  /* Safety net: never leave the portrait hidden if the observer misses it. */
+  setTimeout(function () {
+    $$(".about__frame:not(.is-in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in");
+    });
+  }, 2500);
 
   /* Counters */
   var cio = new IntersectionObserver(function (entries) {
