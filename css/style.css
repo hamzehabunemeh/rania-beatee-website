@@ -821,3 +821,8 @@ html[lang="ar"] .lead, html[lang="ar"] .service__desc, html[lang="ar"] .loc__not
 html[lang="ar"] .steps li, html[lang="ar"] .check, html[lang="ar"] .form__note { font-weight: 400; }
 .svc-q > span:first-child { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #4A3C3F; font-weight: 500; }
 html[lang="ar"] .svc-q > span:first-child { font-size: 15px; letter-spacing: 0; }
+
+/* ---------- Icons: inline SVG so arrows never render as emoji on iOS ---------- */
+.ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; }
+.btn .arrow { display: inline-flex; align-items: center; }
+.service__go .ico { width: 18px; height: 18px; }
