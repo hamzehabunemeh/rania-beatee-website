@@ -966,3 +966,12 @@ html[lang="ar"] .route__label { letter-spacing: 0; font-size: 19px; }
   .service::after { display: none; }
   .service { scale: 1 !important; filter: none !important; }
 }
+
+/* ---------- Before & After page ---------- */
+.ba-filter { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: clamp(40px, 5vw, 64px); }
+.ba-grid--page { row-gap: clamp(40px, 5vw, 64px); }
+.ba-item[hidden] { display: none; }
+.ba-page__end { text-align: center; margin-top: clamp(70px, 9vw, 120px); }
+.ba-page__end p { color: var(--muted); max-width: 46ch; margin: 0 auto 28px; }
+.ba-page__end .hero__ctas { justify-content: center; }
+.page-hero--crimson .display em { color: var(--gold); }
