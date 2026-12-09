@@ -83,6 +83,8 @@
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <input type="hidden" name="Services" value="">
           <input type="hidden" name="Language" value="">
+          <input type="hidden" name="Beauty mark spot" value="" disabled>
+          <input type="hidden" name="Beauty mark map" value="" disabled>
 
           <fieldset>
             <legend><span>01</span><b data-i18n="book.s1">Treatment</b></legend>
@@ -148,6 +150,16 @@
             </div>
           </fieldset>
 
+          <div class="mark-pick" hidden>
+            <div class="mark-pick__face" aria-hidden="true"></div>
+            <div class="mark-pick__text">
+              <span class="mark-pick__label" data-i18n="mark.your">Your spot:</span>
+              <b class="mark-pick__name"></b>
+              <small data-i18n="mark.sent">Rania will receive this map with your booking, and will fine-tune the spot with you at the appointment.</small>
+              <a href="index.html#beauty-mark" class="mark-pick__change" data-i18n="mark.change">Change spot</a>
+            </div>
+          </div>
+
           <fieldset>
             <legend><span>04</span><b data-i18n="book.s4">A little more</b></legend>
             <div class="field field--file">
@@ -174,6 +186,7 @@
       </div>
     </section>
   </main>
+  <script src="js/markzone.js"></script>
   <script>
   (function(){
     var f=document.getElementById('booking-form'); if(!f) return;
@@ -186,8 +199,22 @@
     var map={brows:'brows-microblading',lips:'lips-blush',eyes:'eyes-liner',skin:'skin-beautymark',beautymark:'skin-beautymark',removal:'removal-tattoo',hair:'hair-extensions',areola:'skin-areola'};
     var q=new URLSearchParams(location.search).get('service');
     if(q&&map[q]){var c=f.querySelector('input[value="'+map[q]+'"]'); if(c) c.checked=true;}
-    var spot=new URLSearchParams(location.search).get('spot'); var notes=f.querySelector('#f-notes');
-    if(spot&&notes&&!notes.value){notes.value=(document.documentElement.lang==='ar'?'مكان الشامة المفضّل: ':'Preferred beauty mark spot: ')+spot.slice(0,60);}
+    // beauty mark spot from the face on the home page (?mx=&my=)
+    var P=new URLSearchParams(location.search), M=window.RBMark, pt=M&&M.clampPoint(P.get('mx'),P.get('my')), markPng=null;
+    var mSpot=f.querySelector('input[name="Beauty mark spot"]'), mMap=f.querySelector('input[name="Beauty mark map"]'), pick=f.querySelector('.mark-pick');
+    function showMark(){
+      if(!pt) return;
+      var d=M.describe(pt[0],pt[1]), ar=document.documentElement.lang==='ar';
+      pick.querySelector('.mark-pick__name').textContent=ar?d.youAr:d.youEn;
+      mSpot.value=d.en+' / '+d.ar+' (point '+pt[0]+','+pt[1]+' on the website face)';
+    }
+    if(pt){
+      pick.hidden=false; mSpot.disabled=false; mMap.disabled=false;
+      pick.querySelector('.mark-pick__face').innerHTML=M.svg(pt[0],pt[1],' role="img"');
+      mMap.value=new URL('mark.html?x='+pt[0]+'&y='+pt[1],location.href).href;
+      showMark(); document.addEventListener('rb:lang',showMark);
+      M.png(pt[0],pt[1],M.describe(pt[0],pt[1]).en,function(b){markPng=b;});
+    }
     // file name
     var file=f.querySelector('input[type=file]');
     file.addEventListener('change',function(){var n=f.querySelector('.file-name'); if(file.files[0]){n.textContent=file.files[0].name;n.removeAttribute('data-i18n');}});
@@ -202,6 +229,10 @@
       if(bad){e.preventDefault(); var first=f.querySelector('.is-invalid'); if(first) first.scrollIntoView({behavior:'smooth',block:'center'}); return;}
       f.querySelector('input[name=Services]').value=svcs.map(function(c){return c.dataset.label;}).join(', ');
       svcs.forEach(function(c){c.disabled=true;});
+      // send the face map as the attachment when the client did not add her own photo
+      var bm=f.querySelector('input[value=skin-beautymark]');
+      if(pt&&bm&&!bm.checked){mSpot.disabled=true;mMap.disabled=true;}
+      else if(pt&&markPng&&!file.files.length){try{var dt=new DataTransfer();dt.items.add(new File([markPng],'beauty-mark-spot.png',{type:'image/png'}));file.files=dt.files;}catch(err){}}
       f.querySelector('input[name=Language]').value=document.documentElement.lang==='ar'?'Arabic':'English';
       f.querySelector('input[name=_next]').value=new URL('thanks.html',location.href).href;
       var b=f.querySelector('button[type=submit]'); b.disabled=true; b.querySelector('.submit-label').textContent=t('book.sending','Sending…');

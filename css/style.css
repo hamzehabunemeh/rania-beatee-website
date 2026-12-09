@@ -975,3 +975,25 @@ html[lang="ar"] .route__label { letter-spacing: 0; font-size: 19px; }
 .ba-page__end p { color: var(--muted); max-width: 46ch; margin: 0 auto 28px; }
 .ba-page__end .hero__ctas { justify-content: center; }
 .page-hero--crimson .display em { color: var(--gold); }
+
+/* Booking: chosen beauty mark spot */
+.mark-pick { display: flex; gap: 20px; align-items: center; margin: 0 0 34px; padding: 18px; border: 1px solid rgba(181,4,56,.28); border-radius: 18px; background: #fff; }
+.mark-pick[hidden] { display: none; }
+.mark-pick__face { flex: 0 0 104px; }
+.mark-pick__face svg { display: block; width: 104px; height: auto; }
+.mark-pick__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mark-pick__label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+html[lang="ar"] .mark-pick__label { letter-spacing: 0; font-size: 15px; }
+.mark-pick__name { font-family: var(--f-display); font-size: 24px; font-weight: 500; color: var(--charcoal); line-height: 1.25; }
+.mark-pick__text small { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.mark-pick__change { align-self: flex-start; font-size: 14px; color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) { .mark-pick { gap: 14px; padding: 14px; } .mark-pick__face { flex-basis: 84px; } .mark-pick__face svg { width: 84px; } .mark-pick__name { font-size: 20px; } }
+
+/* Beauty mark map page */
+.mark-map { min-height: 100vh; display: grid; place-items: center; padding: 40px 16px; background: var(--ivory); text-align: center; }
+.mark-map svg { width: min(320px, 80vw); height: auto; display: block; margin: 0 auto 20px; }
+.mark-map h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 5vw, 38px); margin: 0 0 6px; color: var(--charcoal); }
+.mark-map p { margin: 0 0 6px; color: var(--muted); font-size: 16px; }
+.mark-map__kicker { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 18px !important; line-height: 1.8; }
+.mark-map__kicker span { letter-spacing: 0; font-size: 16px; }
+.mark-map__note { max-width: 420px; margin: 14px auto 0 !important; font-size: 15px !important; }

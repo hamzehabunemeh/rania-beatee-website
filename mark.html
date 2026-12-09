@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beauty mark spot | Rania Beauté</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#B50438">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="mark-map">
+    <div>
+      <p class="mark-map__kicker">Beauty mark spot<br><span lang="ar">مكان الشامة</span></p>
+      <div class="mark-map__face"></div>
+      <h1 class="mark-map__en">No spot chosen</h1>
+      <p class="mark-map__ar" dir="rtl" lang="ar" style="font-family:'El Messiri',serif;font-size:22px;color:var(--charcoal)"></p>
+      <p class="mark-map__note">The drawing faces you, so the client's left is on your right.<br><span lang="ar" dir="rtl">الرسمة مقابلك، يعني يسار الزبونة على يمينك.</span></p>
+    </div>
+  </main>
+  <script src="js/markzone.js"></script>
+  <script>
+  (function(){
+    var P=new URLSearchParams(location.search), pt=window.RBMark.clampPoint(P.get('x'),P.get('y'));
+    var face=document.querySelector('.mark-map__face');
+    if(!pt){ face.innerHTML=window.RBMark.svg(null,null); return; }
+    var d=window.RBMark.describe(pt[0],pt[1]);
+    face.innerHTML=window.RBMark.svg(pt[0],pt[1],' role="img" aria-label="'+d.en+'"');
+    document.querySelector('.mark-map__en').textContent=d.en;
+    document.querySelector('.mark-map__ar').textContent=d.ar;
+  })();
+  </script>
+</body>
+</html>
