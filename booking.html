@@ -186,6 +186,8 @@
     var map={brows:'brows-microblading',lips:'lips-blush',eyes:'eyes-liner',skin:'skin-beautymark',beautymark:'skin-beautymark',removal:'removal-tattoo',hair:'hair-extensions',areola:'skin-areola'};
     var q=new URLSearchParams(location.search).get('service');
     if(q&&map[q]){var c=f.querySelector('input[value="'+map[q]+'"]'); if(c) c.checked=true;}
+    var spot=new URLSearchParams(location.search).get('spot'); var notes=f.querySelector('#f-notes');
+    if(spot&&notes&&!notes.value){notes.value=(document.documentElement.lang==='ar'?'مكان الشامة المفضّل: ':'Preferred beauty mark spot: ')+spot.slice(0,60);}
     // file name
     var file=f.querySelector('input[type=file]');
     file.addEventListener('change',function(){var n=f.querySelector('.file-name'); if(file.files[0]){n.textContent=file.files[0].name;n.removeAttribute('data-i18n');}});
