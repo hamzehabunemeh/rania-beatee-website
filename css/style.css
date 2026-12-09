@@ -826,3 +826,143 @@ html[lang="ar"] .svc-q > span:first-child { font-size: 15px; letter-spacing: 0; 
 .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; }
 .btn .arrow { display: inline-flex; align-items: center; }
 .service__go .ico { width: 18px; height: 18px; }
+
+/* =====================================================================
+   Life: ink thread, beauty mark studio, fading tattoo, route, signature
+   ===================================================================== */
+:root { --page-bg: var(--ivory); }
+body { background: var(--page-bg); }
+
+/* Ink thread: a microblading stroke drawn down the page */
+main.has-thread { position: relative; }
+.thread { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.thread__ghost { fill: none; stroke: rgba(181,4,56,.10); stroke-width: 1; }
+.thread__path { fill: none; stroke: var(--crimson); stroke-width: 1.4; stroke-linecap: round; }
+.thread__tip { fill: var(--crimson); filter: drop-shadow(0 0 6px rgba(181,4,56,.55)); }
+@media (max-width: 860px) { .thread__path { stroke-width: 1.1; } .thread__tip { r: 2.6; } }
+
+/* Beauty mark studio */
+.mark-studio { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(40px, 7vw, 120px); align-items: center; margin-top: clamp(90px, 11vw, 150px); }
+.mark-studio__text .display { margin: 18px 0 18px; }
+.mark-studio__text p { max-width: 46ch; color: var(--muted); }
+.mark-spots { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 18px; }
+.mark-spot {
+  font: inherit; font-size: 14px; color: var(--charcoal); background: transparent; cursor: pointer;
+  padding: 10px 18px; border: 1px solid rgba(42,34,36,.28); border-radius: 999px; transition: all .35s var(--ease);
+}
+.mark-spot:hover { border-color: var(--crimson); color: var(--crimson); }
+.mark-spot.is-on { background: var(--crimson); border-color: var(--crimson); color: var(--ivory); }
+.mark-spot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mark-studio__chosen { font-size: 15px; margin: 0 0 28px; }
+.mark-studio__chosen b { color: var(--crimson); font-weight: 500; }
+.mark-studio__stage { position: relative; max-width: 420px; width: 100%; justify-self: center; }
+.mark-studio__stage::before {
+  content: ""; position: absolute; inset: 6% 2% 0; border-radius: 999px 999px 24px 24px;
+  background: radial-gradient(120% 80% at 50% 30%, var(--blush-soft), var(--blush));
+}
+.mark-face { position: relative; display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
+.lf { stroke: var(--charcoal); stroke-width: 1.3; opacity: .85; }
+.lf.hair { stroke: var(--wine); opacity: .55; }
+.lf.brow { stroke-width: 2.2; }
+.lf.lip { fill: rgba(181,4,56,.18); stroke: var(--crimson); }
+.mark-face__lines .lf { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mark-studio__stage.is-in .lf { animation: lf-draw 2.4s var(--ease-out) forwards; }
+.mark-studio__stage.is-in .lf:nth-child(n+4) { animation-delay: .3s; }
+.mark-studio__stage.is-in .lf:nth-child(n+7) { animation-delay: .6s; }
+@keyframes lf-draw { to { stroke-dashoffset: 0; } }
+.mark-hints circle { fill: none; stroke: var(--crimson); stroke-width: 1; opacity: 0; cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.mark-studio__stage.is-in .mark-hints circle { animation: hint 2.6s ease-in-out 2.4s infinite; }
+.mark-hints circle:nth-child(2) { animation-delay: 2.8s !important; }
+.mark-hints circle:nth-child(3) { animation-delay: 3.2s !important; }
+.mark-hints circle:nth-child(4) { animation-delay: 3.6s !important; }
+@keyframes hint { 0%, 100% { opacity: 0; transform: scale(.6); } 40% { opacity: .7; transform: scale(1); } }
+.mark-studio.has-mark .mark-hints { display: none; }
+.mark-dot { fill: #3B2629; transform-box: fill-box; transform-origin: center; }
+.mark-dot.is-new { animation: dot-in .6s var(--ease-out); }
+@keyframes dot-in { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.mark-ring { fill: none; stroke: var(--crimson); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mark-ring.is-new { animation: ring .9s var(--ease-out); }
+@keyframes ring { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(5); } }
+.mark-studio__hint { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-size: 13px; color: var(--muted); }
+html[lang="ar"] .mark-spot { font-size: 15px; }
+
+/* Fading tattoo */
+.ink-fade { padding: clamp(80px, 11vw, 150px) 0; text-align: center; overflow: hidden; }
+.ink-fade__word {
+  margin: 0; font-family: "Pinyon Script", var(--f-display); font-size: clamp(88px, 17vw, 250px); line-height: 1.05;
+  color: var(--charcoal); --r: 9;
+  -webkit-mask-image: radial-gradient(circle, #000 calc(var(--r) * 1px), transparent calc(var(--r) * 1px + .8px));
+          mask-image: radial-gradient(circle, #000 calc(var(--r) * 1px), transparent calc(var(--r) * 1px + .8px));
+  -webkit-mask-size: 10px 10px; mask-size: 10px 10px;
+}
+html[lang="ar"] .ink-fade__word { font-family: "El Messiri", serif; font-weight: 600; font-size: clamp(76px, 14vw, 200px); }
+.ink-fade__line { margin: 10px auto 16px; }
+.ink-fade__text { max-width: 46ch; margin: 0 auto 34px; color: var(--muted); }
+
+/* Travel route */
+.route-wrap { margin-bottom: clamp(30px, 4vw, 56px); }
+.route { display: block; width: 100%; height: auto; overflow: visible; }
+.route__ground { stroke: rgba(42,34,36,.25); stroke-width: 1; stroke-dasharray: 2 8; fill: none; }
+.route__trail { fill: none; stroke: rgba(181,4,56,.14); stroke-width: 1; stroke-dasharray: 3 6; }
+.route__draw { fill: none; stroke: var(--crimson); stroke-width: 1.5; stroke-linecap: round; }
+.route__pin { fill: var(--ivory); stroke: var(--crimson); stroke-width: 1.5; }
+.route__pin--home { fill: var(--crimson); }
+.route__plane { fill: var(--gold); stroke: var(--wine); stroke-width: 1; }
+.route__label { font-family: var(--f-body); font-size: 15px; fill: #4A3C3F; text-anchor: middle; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+html[lang="ar"] .route__label { letter-spacing: 0; font-size: 19px; }
+@media (max-width: 700px) { .route__label { font-size: 26px; } html[lang="ar"] .route__label { font-size: 30px; } }
+
+/* Signature */
+.signature { position: relative; z-index: 1; margin: 34px auto 0; font-family: "Pinyon Script", serif; font-size: clamp(54px, 7vw, 96px); line-height: 1; color: var(--gold); direction: ltr; }
+.signature span { display: inline-block; padding: 0 .2em; clip-path: inset(0 100% 0 0); transition: clip-path 2.2s cubic-bezier(.65,0,.35,1); }
+.signature.is-in span { clip-path: inset(0 0 0 0); }
+
+@media (max-width: 860px) {
+  .mark-studio { grid-template-columns: 1fr; }
+  .mark-studio__stage { max-width: 320px; margin-bottom: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-face__lines .lf { stroke-dashoffset: 0; animation: none !important; }
+  .mark-hints circle { opacity: .6 !important; animation: none !important; }
+  .signature span { clip-path: none; transition: none; }
+}
+
+/* ---------- Service cards: line-drawn frame (desktop) and stacked deck (mobile) ---------- */
+.service::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(var(--crimson), var(--crimson)) left top / 0 1px no-repeat,
+    linear-gradient(var(--crimson), var(--crimson)) right top / 1px 0 no-repeat,
+    linear-gradient(var(--crimson), var(--crimson)) right bottom / 0 1px no-repeat,
+    linear-gradient(var(--crimson), var(--crimson)) left bottom / 1px 0 no-repeat;
+  opacity: .7;
+}
+.service.is-in::after {
+  background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+  transition: background-size 1.6s var(--ease-out) .25s;
+  animation: frame-fade 3.4s ease forwards;
+}
+@keyframes frame-fade { 0%, 55% { opacity: .7; } 100% { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .services { display: block; background: none; border: 0; padding-bottom: 8px; }
+  .service, .section--blush .service {
+    position: sticky; top: calc(var(--header-h) + 12px + var(--i, 0) * 12px);
+    min-height: min(440px, 68svh); margin-bottom: 22px;
+    border-radius: 22px; border: 1px solid rgba(42,34,36,.14);
+    background: var(--ivory);
+    box-shadow: 0 -10px 40px rgba(110,10,38,.08);
+    scale: var(--s, 1); filter: brightness(var(--b, 1));
+    transform-origin: 50% 0;
+  }
+  .section--blush .service:nth-child(even) { background: #FBF3EF; }
+  .service::after { border-radius: 22px; }
+  .service:hover::before { clip-path: circle(0% at 50% 50%); }
+  .service:hover { color: inherit; }
+  .service:hover .service__desc { color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service::after { display: none; }
+  .service { scale: 1 !important; filter: none !important; }
+}

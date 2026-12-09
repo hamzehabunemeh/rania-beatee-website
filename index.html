@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>try{var l=localStorage.getItem('rb-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}</script>
   <script type="application/ld+json">
@@ -73,7 +73,8 @@
     </div>
   </div>
 
-  <main>
+  <main class="has-thread">
+    <svg class="thread" aria-hidden="true" focusable="false"><path class="thread__ghost"/><path class="thread__path"/><circle class="thread__tip" r="3.2"/></svg>
     <!-- Hero -->
     <section class="hero" id="top">
       <div class="hero__content">
@@ -203,6 +204,58 @@
           </div>
         </div>
       </div>
+      <div class="container mark-studio" data-mark-studio>
+        <div class="mark-studio__text">
+          <span class="eyebrow reveal" data-i18n="mark.eyebrow">Try it</span>
+          <h3 class="display h3 split" data-i18n="mark.title">Where would <em>yours</em> be?</h3>
+          <p class="reveal" data-i18n="mark.text">Tap the face to place a beauty mark, or pick one of Rania's favourite spots. She will perfect the placement with you at your appointment.</p>
+          <div class="mark-spots reveal" role="group" aria-label="Beauty mark spots">
+            <button type="button" class="mark-spot" data-spot="lip" data-i18n="mark.lip">Above the lip</button>
+            <button type="button" class="mark-spot" data-spot="cheek" data-i18n="mark.cheek">Cheekbone</button>
+            <button type="button" class="mark-spot" data-spot="eye" data-i18n="mark.eye">Beside the eye</button>
+            <button type="button" class="mark-spot" data-spot="chin" data-i18n="mark.chin">Chin</button>
+          </div>
+          <p class="mark-studio__chosen reveal" aria-live="polite"><span data-i18n="mark.your">Your spot:</span> <b class="mark-studio__name" data-i18n="mark.none">not chosen yet</b></p>
+          <div class="reveal"><a href="booking.html?service=beautymark" class="btn btn-primary magnetic mark-studio__cta"><span data-i18n="mark.cta">Book this beauty mark</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        </div>
+        <div class="mark-studio__stage reveal" data-delay="1">
+          <svg class="mark-face" viewBox="0 0 300 390" role="img" aria-label="Line drawing of a face. Tap to place a beauty mark.">
+            <g class="mark-face__lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" class="lf hair" d="M150 22C70 18 30 92 40 190c4 60-10 110-22 150"/>
+              <path pathLength="1" class="lf hair" d="M150 22c80-4 120 70 110 168-4 60 10 110 22 150"/>
+              <path pathLength="1" class="lf hair" d="M150 22c-12 20-34 34-60 62"/>
+              <path pathLength="1" class="lf face" d="M150 34C84 34 60 98 62 166c3 74 36 146 88 176 52-30 85-102 88-176 2-68-22-132-88-132z"/>
+              <path pathLength="1" class="lf brow" d="M90 150c14-12 32-14 46-8"/>
+              <path pathLength="1" class="lf brow" d="M164 142c14-6 32-4 46 8"/>
+              <path pathLength="1" class="lf" d="M94 172c12 10 30 10 40 0M100 178l-4 6M110 181l-2 6M122 180l1 6"/>
+              <path pathLength="1" class="lf" d="M166 172c10 10 28 10 40 0M200 178l4 6M190 181l2 6M178 180l-1 6"/>
+              <path pathLength="1" class="lf" d="M150 164c-2 28-6 48-10 58 6 6 14 6 20 2"/>
+              <path pathLength="1" class="lf lip" d="M124 264c12-8 20-10 26-4 6-6 14-4 26 4-12 6-40 6-52 0z"/>
+              <path pathLength="1" class="lf lip" d="M124 264c12 18 40 18 52 0"/>
+              <path pathLength="1" class="lf" d="M120 330c2 20 0 40-6 52M180 330c-2 20 0 40 6 52"/>
+            </g>
+            <g class="mark-hints">
+              <circle cx="172" cy="247" r="7" data-spot="lip"/>
+              <circle cx="200" cy="214" r="7" data-spot="cheek"/>
+              <circle cx="216" cy="186" r="7" data-spot="eye"/>
+              <circle cx="164" cy="300" r="7" data-spot="chin"/>
+            </g>
+            <circle class="mark-ring" cx="-20" cy="-20" r="5"/>
+            <circle class="mark-dot" cx="-20" cy="-20" r="4.2"/>
+          </svg>
+          <span class="mark-studio__hint" data-i18n="mark.hint">Tap anywhere on the face</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fading tattoo -->
+    <section class="ink-fade" id="removal-moment" data-ink-fade>
+      <div class="container">
+        <p class="ink-fade__word" aria-hidden="true"><span data-i18n="ink.word">Forever?</span></p>
+        <h2 class="display h3 split ink-fade__line" data-i18n="ink.line">Not <em>anymore.</em></h2>
+        <p class="ink-fade__text reveal" data-i18n="ink.text">Gentle, gradual tattoo and pigment removal. Session by session, the old ink lets go.</p>
+        <div class="reveal"><a href="booking.html?service=removal" class="btn btn-ghost magnetic"><span data-i18n="ink.cta">Ask about removal</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      </div>
     </section>
 
     <!-- Before / After -->
@@ -275,6 +328,22 @@
           <p class="lead reveal" data-i18n="loc.lead">Based in Amman, with guest dates abroad. Follow Instagram for the next trip.</p>
         </div>
       </div>
+      <div class="container route-wrap reveal">
+        <svg class="route" viewBox="0 0 1000 250" aria-hidden="true" focusable="false">
+          <path class="route__ground" d="M20 210H980"/>
+          <path class="route__trail route__trail--far" d="M860 200C720 -30 260 -30 110 200"/>
+          <path class="route__trail route__trail--near" d="M860 200C845 120 815 120 790 190"/>
+          <path class="route__draw route__draw--far" d="M860 200C720 -30 260 -30 110 200"/>
+          <path class="route__draw route__draw--near" d="M860 200C845 120 815 120 790 190"/>
+          <circle class="route__pin route__pin--home" cx="860" cy="200" r="7"/>
+          <circle class="route__pin" cx="790" cy="190" r="5"/>
+          <circle class="route__pin" cx="110" cy="200" r="5"/>
+          <circle class="route__plane" r="5"/>
+          <text class="route__label" x="880" y="240" data-i18n="loc.amman">Amman</text>
+          <text class="route__label" x="770" y="240" data-i18n="loc.lebanon">Lebanon</text>
+          <text class="route__label" x="110" y="240" data-i18n="loc.usa">United States</text>
+        </svg>
+      </div>
       <div class="locations">
         <div class="loc reveal"><span class="loc__dot"></span><div class="loc__country" data-i18n="loc.jo">Jordan · Studio</div><div class="loc__city" data-i18n="loc.amman">Amman</div><p class="loc__note" data-i18n="loc.ammanNote">Hamdan Centre. Saturday to Thursday, 10 AM to 7 PM.</p></div>
         <div class="loc loc--guest reveal" data-delay="1"><span class="loc__dot"></span><div class="loc__country" data-i18n="loc.lb">Guest dates</div><div class="loc__city" data-i18n="loc.lebanon">Lebanon</div><p class="loc__note" data-i18n="loc.lbNote">Appointments open before each visit.</p></div>
@@ -312,6 +381,7 @@
         <h2 class="display h2 split" style="margin-top:24px" data-i18n="ctaBand.title">Ready to feel like <em>you</em> again?</h2>
         <a href="booking.html" class="btn btn-primary magnetic"><span data-i18n="cta.book">Book now</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
+      <div class="signature" aria-hidden="true"><span>Rania</span></div>
       <div class="cta-band__big" aria-hidden="true">RANIA BEAUTÉ</div>
     </section>
   </main>
@@ -350,5 +420,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/life.js"></script>
 </body>
 </html>
