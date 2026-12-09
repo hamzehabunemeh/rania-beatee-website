@@ -77,9 +77,10 @@
     lip: ["mark.lip", "Above the lip"], cheek: ["mark.cheek", "Cheekbone"],
     eye: ["mark.eye", "Beside the eye"], chin: ["mark.chin", "Chin"]
   };
-  var current = null;
+  var current = null, curX = null, curY = null;
 
   function placeMark(x, y, spot) {
+    curX = Math.round(x); curY = Math.round(y);
     var dot = $(".mark-dot", studio), ring = $(".mark-ring", studio);
     [dot, ring].forEach(function (c) {
       c.setAttribute("cx", x); c.setAttribute("cy", y);
@@ -93,12 +94,13 @@
 
   function renderChoice() {
     if (!studio || !current) return;
-    var name = current === "custom" ? t("mark.custom", "Your own spot") : t(spotNames[current][0], spotNames[current][1]);
+    var ar = document.documentElement.lang === "ar";
+    var name = current !== "custom" ? t(spotNames[current][0], spotNames[current][1])
+      : window.RBMark ? window.RBMark.describe(curX, curY).area[ar ? 1 : 0] : t("mark.custom", "Your own spot");
     var nameEl = $(".mark-studio__name", studio);
     nameEl.removeAttribute("data-i18n");
     nameEl.textContent = name;
-    var spotParam = current === "custom" ? "Custom (chosen on the website)" : spotNames[current][1];
-    $(".mark-studio__cta", studio).setAttribute("href", "booking.html?service=beautymark&spot=" + encodeURIComponent(spotParam));
+    $(".mark-studio__cta", studio).setAttribute("href", "booking.html?service=beautymark&mx=" + curX + "&my=" + curY + (current !== "custom" ? "&spot=" + current : ""));
   }
 
   if (studio) {
