@@ -11,7 +11,11 @@ Plain HTML, CSS and JavaScript. No build step, so it runs on GitHub Pages straig
 | `index.html` | Home: hero video, About Rania, services, Beauty Mark feature, before/after, survivors programme, locations, contact and map |
 | `booking.html` | Full booking request form, sent by email through [FormSubmit](https://formsubmit.co) |
 | `thanks.html` | Page shown after a booking is sent |
+| `services.html` | Every service group with a general description and a description for each treatment |
+| `gallery.html` | Studio photos with a lightbox (`assets/img/gallery/`) |
 | `closet.html` | Rania Beauté Closet (ready-to-wear boutique, Abdoun) |
+| `unseen.html` | Unseen Hair keratin extensions, ordered on WhatsApp. Uses the Unseen colours (`body.theme-unseen` in `css/style.css`) |
+| `mark.html` | Map of a client's chosen beauty mark spot, linked from booking emails |
 
 ## Languages
 
@@ -29,6 +33,8 @@ The form posts to `https://formsubmit.co/hamzehabunemeh@gmail.com`.
 - **Before & after photos:** in `index.html`, inside each `.ba` block, put an `<img>` inside `.ba__side--before` and `.ba__side--after`, and delete the `.ba__soon` line.
 - **Bio:** `about.text` in `index.html` (English) and `js/i18n.js` (Arabic).
 - **Colours:** variables at the top of `css/style.css`.
+- **Unseen photos:** in `unseen.html`, put an `<img>` inside each `.unseen-frame` and delete its "Coming soon" text.
+- **Beauty mark spots:** the dots on the model photo are the `.mark-hints` groups in `index.html` (coordinates out of 300 x 375); spot names are in `js/markzone.js`.
 - **Media:** `assets/video/hero.mp4`, `assets/video/beauty-mark.mp4`, `assets/img/rania.jpg`.
 
 ## Publishing

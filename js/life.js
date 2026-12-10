@@ -74,8 +74,10 @@
      ------------------------------------------------------------------ */
   var studio = $("[data-mark-studio]");
   var spotNames = {
-    lip: ["mark.lip", "Above the lip"], cheek: ["mark.cheek", "Cheekbone"],
-    eye: ["mark.eye", "Beside the eye"], chin: ["mark.chin", "Chin"]
+    lip: ["mark.lip", "Above the lip"], cheek: ["mark.cheek", "Cheek"],
+    eye: ["mark.eye", "Corner of the eye"], chin: ["mark.chin", "Chin"],
+    jaw: ["mark.jaw", "Jawline"], neck: ["mark.neck", "Neck"],
+    collar: ["mark.collar", "Collarbone"], shoulder: ["mark.shoulder", "Shoulder"]
   };
   var current = null, curX = null, curY = null;
 
@@ -89,6 +91,7 @@
     studio.classList.add("has-mark");
     current = spot || "custom";
     $$(".mark-spot", studio).forEach(function (b) { b.classList.toggle("is-on", b.dataset.spot === spot); });
+    $$(".mark-hints [data-spot]", studio).forEach(function (g) { g.classList.toggle("is-on", g.dataset.spot === spot); });
     renderChoice();
   }
 
@@ -106,20 +109,23 @@
   if (studio) {
     var svg = $(".mark-face", studio);
     var hints = {};
-    $$(".mark-hints circle", studio).forEach(function (c) { hints[c.dataset.spot] = [+c.getAttribute("cx"), +c.getAttribute("cy")]; });
+    $$(".mark-hints [data-spot]", studio).forEach(function (g) {
+      var m = /translate\(([\d.]+)[ ,]+([\d.]+)\)/.exec(g.getAttribute("transform"));
+      hints[g.dataset.spot] = [+m[1], +m[2]];
+    });
     $$(".mark-spot", studio).forEach(function (b) {
       b.addEventListener("click", function () { var h = hints[b.dataset.spot]; placeMark(h[0], h[1], b.dataset.spot); });
     });
     svg.addEventListener("click", function (e) {
+      var hit = e.target.closest && e.target.closest(".mark-hints [data-spot]");
+      if (hit) { var h = hints[hit.dataset.spot]; placeMark(h[0], h[1], hit.dataset.spot); return; }
       var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       var m = svg.getScreenCTM(); if (!m) return;
       var p = pt.matrixTransform(m.inverse());
-      /* Only on the face (an ellipse close to the outline) */
-      if (Math.pow((p.x - 150) / 86, 2) + Math.pow((p.y - 190) / 150, 2) > 1) return;
-      var hit = e.target.closest && e.target.closest(".mark-hints circle");
-      if (hit) { placeMark(hints[hit.dataset.spot][0], hints[hit.dataset.spot][1], hit.dataset.spot); return; }
+      /* Only on skin: face, neck and shoulders */
+      if (window.RBMark && !window.RBMark.onSkin(p.x, p.y)) return;
       var nearest = null;
-      Object.keys(hints).forEach(function (k) { if (Math.hypot(hints[k][0] - p.x, hints[k][1] - p.y) < 12) nearest = k; });
+      Object.keys(hints).forEach(function (k) { if (Math.hypot(hints[k][0] - p.x, hints[k][1] - p.y) < 6) nearest = k; });
       placeMark(p.x, p.y, nearest);
     });
     document.addEventListener("rb:lang", renderChoice);
