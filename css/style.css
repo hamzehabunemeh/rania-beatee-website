@@ -1052,10 +1052,8 @@ html[dir="rtl"] .sp-item__book svg { transform: scaleX(-1); }
 /* Gallery */
 .gal-hero .lead { max-width: 60ch; }
 .gal-grid { margin-top: clamp(60px, 8vw, 110px); }
-.gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; grid-auto-flow: dense; }
+.gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .gal-tile { position: relative; display: block; padding: 0; overflow: hidden; border-radius: 6px; aspect-ratio: 1; cursor: zoom-in; background: var(--blush); }
-.gal-tile:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.gal-tile:nth-child(6) { grid-column: span 2; aspect-ratio: auto; }
 .gal-tile picture { position: absolute; inset: 0; }
 .gal-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out), filter .6s; }
 .gal-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(110,10,38,.35), transparent 50%); opacity: 0; transition: opacity .5s; }
