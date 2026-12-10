@@ -27,9 +27,11 @@
       <a href="index.html" class="logo" aria-label="Rania Beauté home">RANIA BEAUTÉ</a>
       <nav class="nav" aria-label="Main">
         <a href="index.html#about" data-i18n="nav.about">About</a>
-        <a href="index.html#services" data-i18n="nav.services">Services</a>
+        <a href="services.html" data-i18n="nav.services">Services</a>
+        <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
         <a href="results.html" data-i18n="nav.results">Before &amp; After</a>
         <a href="closet.html" data-i18n="nav.closet">Closet</a>
+        <a href="unseen.html" data-i18n="nav.unseen">Unseen</a>
         <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header__actions">
@@ -42,10 +44,12 @@
 
   <div class="mobile-menu" aria-hidden="true">
     <a class="mm-link" href="index.html#about" data-i18n="nav.about">About</a>
-    <a class="mm-link" href="index.html#services" data-i18n="nav.services">Services</a>
+    <a class="mm-link" href="services.html" data-i18n="nav.services">Services</a>
+    <a class="mm-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
     <a class="mm-link" href="results.html" data-i18n="nav.results">Before &amp; After</a>
     <a class="mm-link" href="booking.html" data-i18n="cta.book">Book now</a>
     <a class="mm-link" href="closet.html" data-i18n="nav.closet">Closet</a>
+    <a class="mm-link" href="unseen.html" data-i18n="nav.unseen">Unseen</a>
     <a class="mm-link" href="index.html#contact" data-i18n="nav.contact">Contact</a>
     <div class="mobile-menu__foot">
       <a href="https://wa.me/962770288888" target="_blank" rel="noopener">WhatsApp</a> ·
@@ -85,6 +89,7 @@
           <input type="hidden" name="Language" value="">
           <input type="hidden" name="Beauty mark spot" value="" disabled>
           <input type="hidden" name="Beauty mark map" value="" disabled>
+          <input type="file" name="beauty_mark_spot" accept="image/jpeg" hidden disabled>
 
           <fieldset>
             <legend><span>01</span><b data-i18n="book.s1">Treatment</b></legend>
@@ -92,9 +97,9 @@
               <label class="field svc-q" style="margin-bottom:14px;display:block"><span data-i18n="book.services">Which treatment would you like?</span> <span class="req" style="color:var(--crimson)">*</span></label>
               <div class="svc-group"><h5 data-i18n="book.g.brows">Brows</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="brows-microblading" data-label="Microblading"><span data-i18n="s.microblading">Microblading</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-correction" data-label="Brow colour correction"><span data-i18n="s.browcorrection">Brow colour correction</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-threading" data-label="Brow threading"><span data-i18n="s.threading">Brow threading</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-regrowth" data-label="Brow hair regrowth"><span data-i18n="s.regrowth">Brow hair regrowth</span></label></div></div>
               <div class="svc-group"><h5 data-i18n="book.g.lips">Lips &amp; eyes</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="lips-blush" data-label="Lip blush"><span data-i18n="s.lipblush">Lip blush</span></label><label class="chip"><input type="checkbox" name="svc" value="lips-dark" data-label="Dark lip lightening"><span data-i18n="s.lipdark">Dark lip lightening</span></label><label class="chip"><input type="checkbox" name="svc" value="eyes-liner" data-label="Eyeliner"><span data-i18n="s.eyeliner">Eyeliner</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.skin">Skin &amp; scars</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="skin-beautymark" data-label="Beauty mark"><span data-i18n="s.beautymark">Beauty mark</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-freckles" data-label="Freckles"><span data-i18n="s.freckles">Freckles</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-scar" data-label="Scar camouflage"><span data-i18n="s.scar">Scar camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-camouflage" data-label="Skin camouflage"><span data-i18n="s.camouflage">Skin camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-hairline" data-label="Hairline"><span data-i18n="s.hairline">Hairline</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-areola" data-label="Areola (free for cancer survivors)"><span data-i18n="book.areolaNote">Areola (free for cancer survivors)</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.skin">Skin &amp; scars</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="skin-beautymark" data-label="Beauty mark"><span data-i18n="s.beautymark">Beauty mark</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-freckles" data-label="Freckles"><span data-i18n="s.freckles">Freckles</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-scar" data-label="Scar camouflage"><span data-i18n="s.scar">Scar camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-camouflage" data-label="Skin camouflage"><span data-i18n="s.camouflage">Skin camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-areola" data-label="Areola (free for cancer survivors)"><span data-i18n="book.areolaNote">Areola (free for cancer survivors)</span></label></div></div>
               <div class="svc-group"><h5 data-i18n="book.g.removal">Removal</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="removal-tattoo" data-label="Tattoo removal"><span data-i18n="s.tattooremoval">Tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-body" data-label="Body tattoo removal"><span data-i18n="s.bodytattoo">Body tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-spots" data-label="Body dark spots"><span data-i18n="s.bodyspots">Body dark spots</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-package" data-label="Removal package"><span data-i18n="s.removalpkg">Removal package</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.hair">Hair</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="hair-extensions" data-label="Hair extensions (Unseen Hair)"><span data-i18n="s.keratin">Hair extensions (Unseen Hair)</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.hair">Hair</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="hair-hairline" data-label="Hairline"><span data-i18n="s.hairline">Hairline</span></label><label class="chip"><input type="checkbox" name="svc" value="hair-beard" data-label="Beard micropigmentation"><span data-i18n="s.beard">Beard micropigmentation</span></label></div></div>
               <div class="svc-group"><h5 data-i18n="book.g.care">Consultation &amp; follow-up</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="care-consultation" data-label="Consultation"><span data-i18n="s.consultation">Consultation</span></label><label class="chip"><input type="checkbox" name="svc" value="care-touchup" data-label="Touch-up / retouch"><span data-i18n="s.touchup">Touch-up / retouch</span></label><label class="chip"><input type="checkbox" name="svc" value="care-checkup" data-label="Check-up"><span data-i18n="s.checkup">Check-up</span></label></div></div>
               <div class="form__error" data-i18n="book.pickOne">Please choose at least one treatment.</div>
             </div>
@@ -196,9 +201,9 @@
     var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
     f.querySelector('#f-date').min=d.toISOString().slice(0,10);
     // preselect from ?service=
-    var map={brows:'brows-microblading',lips:'lips-blush',eyes:'eyes-liner',skin:'skin-beautymark',beautymark:'skin-beautymark',removal:'removal-tattoo',hair:'hair-extensions',areola:'skin-areola'};
+    var map={brows:'brows-microblading',lips:'lips-blush',eyes:'eyes-liner',skin:'skin-beautymark',beautymark:'skin-beautymark',removal:'removal-tattoo',hair:'hair-hairline',hairline:'hair-hairline',beard:'hair-beard',areola:'skin-areola'};
     var q=new URLSearchParams(location.search).get('service');
-    if(q&&map[q]){var c=f.querySelector('input[value="'+map[q]+'"]'); if(c) c.checked=true;}
+    if(q&&/^[a-z-]+$/.test(q)){var c=f.querySelector('input[name=svc][value="'+(map[q]||q)+'"]'); if(c) c.checked=true;}
     // beauty mark spot from the face on the home page (?mx=&my=)
     var P=new URLSearchParams(location.search), M=window.RBMark, pt=M&&M.clampPoint(P.get('mx'),P.get('my')), markPng=null;
     var mSpot=f.querySelector('input[name="Beauty mark spot"]'), mMap=f.querySelector('input[name="Beauty mark map"]'), pick=f.querySelector('.mark-pick');
@@ -206,7 +211,7 @@
       if(!pt) return;
       var d=M.describe(pt[0],pt[1]), ar=document.documentElement.lang==='ar';
       pick.querySelector('.mark-pick__name').textContent=ar?d.youAr:d.youEn;
-      mSpot.value=d.en+' / '+d.ar+' (point '+pt[0]+','+pt[1]+' on the website face)';
+      mSpot.value=d.en+' / '+d.ar+' (point '+pt[0]+','+pt[1]+' on the website photo)';
     }
     if(pt){
       pick.hidden=false; mSpot.disabled=false; mMap.disabled=false;
@@ -229,10 +234,10 @@
       if(bad){e.preventDefault(); var first=f.querySelector('.is-invalid'); if(first) first.scrollIntoView({behavior:'smooth',block:'center'}); return;}
       f.querySelector('input[name=Services]').value=svcs.map(function(c){return c.dataset.label;}).join(', ');
       svcs.forEach(function(c){c.disabled=true;});
-      // send the face map as the attachment when the client did not add her own photo
-      var bm=f.querySelector('input[value=skin-beautymark]');
+      // send the photo with the chosen spot as its own JPG attachment
+      var bm=f.querySelector('input[value=skin-beautymark]'), spotFile=f.querySelector('input[name=beauty_mark_spot]');
       if(pt&&bm&&!bm.checked){mSpot.disabled=true;mMap.disabled=true;}
-      else if(pt&&markPng&&!file.files.length){try{var dt=new DataTransfer();dt.items.add(new File([markPng],'beauty-mark-spot.png',{type:'image/png'}));file.files=dt.files;}catch(err){}}
+      else if(pt&&markPng){try{var dt=new DataTransfer();dt.items.add(new File([markPng],'beauty-mark-spot.jpg',{type:'image/jpeg'}));spotFile.files=dt.files;spotFile.disabled=false;}catch(err){}}
       f.querySelector('input[name=Language]').value=document.documentElement.lang==='ar'?'Arabic':'English';
       f.querySelector('input[name=_next]').value=new URL('thanks.html',location.href).href;
       var b=f.querySelector('button[type=submit]'); b.disabled=true; b.querySelector('.submit-label').textContent=t('book.sending','Sending…');
@@ -258,11 +263,11 @@
         </div>
         <div>
           <h4 data-i18n="footer.explore">Explore</h4>
-          <ul><li><a href="index.html#about" data-i18n="nav.about">About</a></li><li><a href="index.html#services" data-i18n="nav.services">Services</a></li><li><a href="results.html" data-i18n="nav.results">Before &amp; After</a></li><li><a href="booking.html" data-i18n="cta.book">Book now</a></li></ul>
+          <ul><li><a href="index.html#about" data-i18n="nav.about">About</a></li><li><a href="services.html" data-i18n="nav.services">Services</a></li><li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li><li><a href="results.html" data-i18n="nav.results">Before &amp; After</a></li><li><a href="booking.html" data-i18n="cta.book">Book now</a></li></ul>
         </div>
         <div>
           <h4 data-i18n="footer.family">The family</h4>
-          <ul><li><a href="closet.html">Rania Beauté Closet</a></li><li><a href="https://www.instagram.com/unseenhair" target="_blank" rel="noopener">Unseen Hair</a></li><li><a href="https://www.instagram.com/raniabualrub" target="_blank" rel="noopener">@raniabualrub</a></li></ul>
+          <ul><li><a href="closet.html">Rania Beauté Closet</a></li><li><a href="unseen.html">Unseen Hair</a></li><li><a href="https://www.instagram.com/raniabualrub" target="_blank" rel="noopener">@raniabualrub</a></li></ul>
         </div>
         <div>
           <h4 data-i18n="footer.studio">Studio</h4>
