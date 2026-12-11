@@ -185,6 +185,7 @@
 
           <div class="form__submit">
             <p class="form__note" data-i18n="book.note">This is a booking request, not a final confirmation. We'll contact you to confirm.</p>
+            <p class="form__wait" data-i18n="book.wait" hidden>Sending your request, this takes a few seconds. Please keep this page open.</p>
             <button type="submit" class="btn btn-primary magnetic"><span class="submit-label" data-i18n="book.submit">Send booking request</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           </div>
         </form>
@@ -221,7 +222,7 @@
       M.png(pt[0],pt[1],M.describe(pt[0],pt[1]).en,function(b){markPng=b;});
     }
     // file name
-    var file=f.querySelector('input[type=file]');
+    var file=f.querySelector('input[name=attachment]');
     file.addEventListener('change',function(){var n=f.querySelector('.file-name'); if(file.files[0]){n.textContent=file.files[0].name;n.removeAttribute('data-i18n');}});
     function invalid(el,bad){var w=el.closest('.field, .svc-wrap, .policy-wrap'); if(w) w.classList.toggle('is-invalid',bad); return bad;}
     f.addEventListener('submit',function(e){
@@ -240,8 +241,33 @@
       else if(pt&&markPng){try{var dt=new DataTransfer();dt.items.add(new File([markPng],'beauty-mark-spot.jpg',{type:'image/jpeg'}));spotFile.files=dt.files;spotFile.disabled=false;}catch(err){}}
       f.querySelector('input[name=Language]').value=document.documentElement.lang==='ar'?'Arabic':'English';
       f.querySelector('input[name=_next]').value=new URL('thanks.html',location.href).href;
-      var b=f.querySelector('button[type=submit]'); b.disabled=true; b.querySelector('.submit-label').textContent=t('book.sending','Sending…');
+      var b=f.querySelector('button[type=submit]'); b.disabled=true; b.classList.add('is-sending'); b.querySelector('.submit-label').textContent=t('book.sending','Sending…');
+      var wait=f.querySelector('.form__wait'); if(wait) wait.hidden=false;
+      // phone photos are often 3–10 MB: shrink before upload so sending is quick
+      var big=file.files[0];
+      if(big&&!f.dataset.shrunk&&/^image\//.test(big.type)&&big.size>400000){
+        e.preventDefault(); f.dataset.shrunk='1';
+        var done=false; function go(){if(done)return; done=true; HTMLFormElement.prototype.submit.call(f);}
+        setTimeout(go,5000);
+        shrink(big,1600,0.82,function(small){
+          if(small&&small.size<big.size){try{var dt=new DataTransfer();dt.items.add(new File([small],(big.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}));file.files=dt.files;}catch(err){}}
+          go();
+        });
+      }
     });
+    function shrink(fl,max,q,cb){
+      try{
+        var u=URL.createObjectURL(fl), im=new Image();
+        im.onload=function(){try{
+          var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+          c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k);
+          c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u);
+          c.toBlob(function(b){cb(b||null);},'image/jpeg',q);
+        }catch(err){cb(null);}};
+        im.onerror=function(){URL.revokeObjectURL(u);cb(null);};
+        im.src=u;
+      }catch(err){cb(null);}
+    }
     f.addEventListener('input',function(e){var w=e.target.closest('.is-invalid'); if(w) w.classList.remove('is-invalid');});
     f.addEventListener('change',function(e){var w=e.target.closest('.is-invalid'); if(w) w.classList.remove('is-invalid');});
   })();

@@ -720,6 +720,12 @@ html[lang="ar"] .svc-group h5 { letter-spacing: 0; font-size: 14px; font-weight:
 .form__submit { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 34px; }
 .form__note { font-size: 13px; color: var(--muted); max-width: 40ch; margin: 0; }
 .btn[disabled] { opacity: .6; pointer-events: none; }
+.btn.is-sending { opacity: .85; }
+.btn.is-sending .arrow { width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: rb-spin .7s linear infinite; }
+.btn.is-sending .arrow svg { display: none; }
+@keyframes rb-spin { to { transform: rotate(360deg); } }
+.form__wait { flex-basis: 100%; margin: 0; color: var(--charcoal); font-size: .95rem; }
+.form__wait[hidden] { display: none; }
 
 /* ---------- Thank-you / Closet ---------- */
 .center-screen { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: calc(var(--header-h) + 40px) var(--gutter) 60px; background: var(--crimson); color: var(--ivory); }

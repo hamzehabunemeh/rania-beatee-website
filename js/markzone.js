@@ -84,7 +84,7 @@
           g.fillStyle = "#3a231d"; g.beginPath(); g.arc(px, py, MOLE_R * S, 0, 7); g.fill();
           g.fillStyle = "#2A2224"; g.font = "500 22px Helvetica, Arial, sans-serif"; g.textAlign = "center";
           g.fillText(label, CW / 2, H * S + 44);
-          c.toBlob(function (b) { cb(b || null); }, "image/jpeg", 0.9);
+          c.toBlob(function (b) { cb(b || null); }, "image/jpeg", 0.8);
         } catch (e) { cb(null); }
       };
       img.onerror = function () { cb(null); };
