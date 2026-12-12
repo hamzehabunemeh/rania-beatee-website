@@ -1124,8 +1124,8 @@ html[lang="ar"] .unseen-frame span { font-style: normal; }
    2026-12-12 edits: back arrow, centred stats, square checkboxes, hourly slots
    ========================================================================== */
 .back-btn {
-  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor;
-  display: inline-grid; place-items: center; font-size: 18px; opacity: .9;
+  flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid currentColor;
+  display: inline-grid; place-items: center; font-size: 20px; opacity: 1;
   transition: background .3s var(--ease), color .3s var(--ease), opacity .3s;
   margin-inline-end: -10px;
 }
