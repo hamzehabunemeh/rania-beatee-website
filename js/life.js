@@ -79,31 +79,63 @@
     jaw: ["mark.jaw", "Jawline"], neck: ["mark.neck", "Neck"],
     collar: ["mark.collar", "Collarbone"], shoulder: ["mark.shoulder", "Shoulder"]
   };
-  var current = null, curX = null, curY = null;
+  /* Several spots can be chosen at once; tap a chosen spot again to remove it. */
+  var marks = [], MAXM = (window.RBMark && window.RBMark.MAX) || 6, SVGNS = "http://www.w3.org/2000/svg";
 
-  function placeMark(x, y, spot) {
-    curX = Math.round(x); curY = Math.round(y);
-    var dot = $(".mark-dot", studio), ring = $(".mark-ring", studio);
-    [dot, ring].forEach(function (c) {
-      c.setAttribute("cx", x); c.setAttribute("cy", y);
-      c.classList.remove("is-new"); void c.getBBox(); c.classList.add("is-new");
+  function toggleMark(x, y, spot) {
+    x = Math.round(x); y = Math.round(y);
+    var hit = -1;
+    marks.forEach(function (m, i) {
+      if ((spot && m.spot === spot) || Math.hypot(m.x - x, m.y - y) < 7) hit = i;
     });
-    studio.classList.add("has-mark");
-    current = spot || "custom";
-    $$(".mark-spot", studio).forEach(function (b) { b.classList.toggle("is-on", b.dataset.spot === spot); });
-    $$(".mark-hints [data-spot]", studio).forEach(function (g) { g.classList.toggle("is-on", g.dataset.spot === spot); });
+    var added = null;
+    if (hit >= 0) marks.splice(hit, 1);
+    else if (marks.length < MAXM) { added = { x: x, y: y, spot: spot || null }; marks.push(added); }
+    else { var n = $(".mark-studio__name", studio); n.removeAttribute("data-i18n"); n.textContent = t("mark.max", "You've reached the limit (6 spots)"); return; }
+    drawMarks(added);
     renderChoice();
   }
 
+  function drawMarks(added) {
+    var svgEl = $(".mark-face", studio), ring = $(".mark-ring", studio);
+    $$(".mark-sel", studio).forEach(function (c) { c.parentNode.removeChild(c); });
+    marks.forEach(function (m) {
+      var c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("class", "mark-dot mark-sel" + (m === added ? " is-new" : ""));
+      c.setAttribute("cx", m.x); c.setAttribute("cy", m.y); c.setAttribute("r", "1.5");
+      c.setAttribute("fill", "url(#mole)");
+      svgEl.appendChild(c);
+    });
+    if (added) {
+      ring.setAttribute("cx", added.x); ring.setAttribute("cy", added.y);
+      ring.classList.remove("is-new"); void ring.getBBox(); ring.classList.add("is-new");
+      svgEl.appendChild(ring);
+    }
+    studio.classList.toggle("has-mark", marks.length > 0);
+    var on = marks.map(function (m) { return m.spot; });
+    $$(".mark-spot", studio).forEach(function (b) { var i = on.indexOf(b.dataset.spot) >= 0; b.classList.toggle("is-on", i); b.setAttribute("aria-pressed", i ? "true" : "false"); });
+    $$(".mark-hints [data-spot]", studio).forEach(function (g) { g.classList.toggle("is-on", on.indexOf(g.dataset.spot) >= 0); });
+  }
+
+  function markName(m, ar) {
+    if (m.spot) return t(spotNames[m.spot][0], spotNames[m.spot][1]);
+    return window.RBMark ? window.RBMark.describe(m.x, m.y).area[ar ? 1 : 0] : t("mark.custom", "Your own spot");
+  }
+
   function renderChoice() {
-    if (!studio || !current) return;
+    if (!studio) return;
     var ar = document.documentElement.lang === "ar";
-    var name = current !== "custom" ? t(spotNames[current][0], spotNames[current][1])
-      : window.RBMark ? window.RBMark.describe(curX, curY).area[ar ? 1 : 0] : t("mark.custom", "Your own spot");
-    var nameEl = $(".mark-studio__name", studio);
+    var nameEl = $(".mark-studio__name", studio), cta = $(".mark-studio__cta", studio);
+    if (!marks.length) {
+      nameEl.setAttribute("data-i18n", "mark.none");
+      nameEl.textContent = t("mark.none", "not chosen yet");
+      cta.setAttribute("href", "booking.html?service=beautymark");
+      return;
+    }
     nameEl.removeAttribute("data-i18n");
-    nameEl.textContent = name;
-    $(".mark-studio__cta", studio).setAttribute("href", "booking.html?service=beautymark&mx=" + curX + "&my=" + curY + (current !== "custom" ? "&spot=" + current : ""));
+    nameEl.textContent = marks.map(function (m) { return markName(m, ar); }).join(ar ? "، " : ", ");
+    var pts = marks.map(function (m) { return [m.x, m.y]; });
+    cta.setAttribute("href", "booking.html?service=beautymark&m=" + (window.RBMark ? window.RBMark.pointsParam(pts) : pts.map(function (p) { return p.join("-"); }).join("_")));
   }
 
   if (studio) {
@@ -114,11 +146,12 @@
       hints[g.dataset.spot] = [+m[1], +m[2]];
     });
     $$(".mark-spot", studio).forEach(function (b) {
-      b.addEventListener("click", function () { var h = hints[b.dataset.spot]; placeMark(h[0], h[1], b.dataset.spot); });
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { var h = hints[b.dataset.spot]; toggleMark(h[0], h[1], b.dataset.spot); });
     });
     svg.addEventListener("click", function (e) {
       var hit = e.target.closest && e.target.closest(".mark-hints [data-spot]");
-      if (hit) { var h = hints[hit.dataset.spot]; placeMark(h[0], h[1], hit.dataset.spot); return; }
+      if (hit) { var h = hints[hit.dataset.spot]; toggleMark(h[0], h[1], hit.dataset.spot); return; }
       var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       var m = svg.getScreenCTM(); if (!m) return;
       var p = pt.matrixTransform(m.inverse());
@@ -126,7 +159,8 @@
       if (window.RBMark && !window.RBMark.onSkin(p.x, p.y)) return;
       var nearest = null;
       Object.keys(hints).forEach(function (k) { if (Math.hypot(hints[k][0] - p.x, hints[k][1] - p.y) < 6) nearest = k; });
-      placeMark(p.x, p.y, nearest);
+      if (nearest) { toggleMark(hints[nearest][0], hints[nearest][1], nearest); return; }
+      toggleMark(p.x, p.y, null);
     });
     document.addEventListener("rb:lang", renderChoice);
   }

@@ -1119,3 +1119,46 @@ html[lang="ar"] .unseen-frame span { font-style: normal; }
   .menu-btn { display: block; }
   .header .btn { display: none; }
 }
+
+/* ==========================================================================
+   2026-12-12 edits: back arrow, centred stats, square checkboxes, hourly slots
+   ========================================================================== */
+.back-btn {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor;
+  display: inline-grid; place-items: center; font-size: 18px; opacity: .9;
+  transition: background .3s var(--ease), color .3s var(--ease), opacity .3s;
+  margin-inline-end: -10px;
+}
+.back-btn:hover { opacity: 1; background: var(--crimson); border-color: var(--crimson); color: var(--ivory); }
+.back-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+html[dir="rtl"] .back-btn svg { transform: scaleX(-1); }
+.back-btn + .logo { margin-inline-end: auto; }
+.back-btn ~ .nav { margin-inline-end: auto; }
+@media (max-width: 520px) { .back-btn { width: 36px; height: 36px; font-size: 16px; margin-inline-end: -14px; } }
+
+.stats > div { text-align: center; }
+
+/* Real square checkboxes (the form styles had turned them into a dash) */
+.check input[type="checkbox"], .field .check input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; flex: none; margin: 2px 0 0; padding: 0;
+  border: 1.5px solid var(--charcoal); border-radius: 4px; background: #fff;
+  display: inline-grid; place-items: center; cursor: pointer;
+  transition: background .25s var(--ease), border-color .25s var(--ease);
+}
+.check input[type="checkbox"]::after {
+  content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0); transition: transform .2s var(--ease-out);
+}
+.check input[type="checkbox"]:checked { background: var(--crimson); border-color: var(--crimson); }
+.check input[type="checkbox"]:checked::after { transform: translateY(-1px) rotate(45deg) scale(1); }
+.check input[type="checkbox"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.policy-wrap.is-invalid .check input[type="checkbox"] { border-color: var(--crimson); }
+.policy-wrap.is-invalid .form__error, .time-wrap.is-invalid .form__error { display: block; }
+
+.time-wrap .chips { gap: 8px; }
+.time-wrap .chip span { min-width: 92px; text-align: center; padding: 10px 14px; }
+html[lang="ar"] .time-wrap .chip span { min-width: 104px; font-size: 15px; }
+.time-wrap.is-invalid .chip span { border-color: rgba(181,4,56,.55); }
+.mark-pick__name span { display: block; }
+.mark-pick__name.is-many { font-size: 19px; line-height: 1.45; }
