@@ -54,36 +54,69 @@
       youEn: a[0] + ", " + s[2], youAr: a[1] + "، " + s[3], area: a, side: s };
   }
 
-  /* The photo with the mark. Used on the booking page and the map page. */
+  /* Several spots in one string: "x-y_x-y" (at most MAX). */
+  var MAX = 6;
+  function parsePoints(str) {
+    if (!str) return [];
+    var out = [];
+    String(str).split("_").forEach(function (pair) {
+      var xy = pair.split("-"), pt = clampPoint(xy[0], xy[1]);
+      if (pt && out.length < MAX) out.push(pt);
+    });
+    return out;
+  }
+  function pointsParam(pts) { return pts.map(function (p) { return p[0] + "-" + p[1]; }).join("_"); }
+
+  /* Accept svg(x, y, extra) or svg([[x,y],...], extra) */
+  function toPts(x, y) {
+    if (Array.isArray(x)) return x;
+    return (x !== null && x !== undefined && y !== null && y !== undefined) ? [[x, y]] : [];
+  }
+
+  /* The photo with the marks, numbered when there are several. */
   function svg(x, y, extra) {
+    var pts = toPts(x, y); if (Array.isArray(x)) extra = y;
     var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"' + (extra || "") + ">";
     out += '<defs><radialGradient id="mz-mole" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#4a2f27"/><stop offset=".7" stop-color="#3a231d"/><stop offset="1" stop-color="#3a231d" stop-opacity="0"/></radialGradient></defs>';
     out += '<image href="' + PHOTO + '" x="0" y="0" width="' + W + '" height="' + H + '"/>';
-    if (x !== null && y !== null && x !== undefined) {
-      out += '<circle cx="' + x + '" cy="' + y + '" r="9" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>';
-      out += '<circle cx="' + x + '" cy="' + y + '" r="9" fill="none" stroke="#B50438" stroke-width=".6"/>';
-      out += '<circle cx="' + x + '" cy="' + y + '" r="' + MOLE_R + '" fill="url(#mz-mole)"/>';
-    }
+    pts.forEach(function (p, i) {
+      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>';
+      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="none" stroke="#B50438" stroke-width=".6"/>';
+      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + MOLE_R + '" fill="url(#mz-mole)"/>';
+      if (pts.length > 1) out += '<text x="' + (p[0] + 11) + '" y="' + (p[1] - 7) + '" font-size="11" font-family="Helvetica, Arial, sans-serif" font-weight="700" fill="#fff" stroke="#B50438" stroke-width="2.4" paint-order="stroke">' + (i + 1) + "</text>";
+    });
     return out + "</svg>";
   }
 
-  /* JPG of the photo with the mark circled, the spot written underneath. cb(blob|null) */
+  /* JPG of the photo with every mark circled (and numbered), the spots written underneath.
+     png(x, y, label, cb) or png([[x,y],...], [label,...], cb). cb(blob|null) */
   function png(x, y, label, cb) {
+    var pts, labels;
+    if (Array.isArray(x)) { pts = x; labels = y; cb = label; } else { pts = toPts(x, y); labels = [label]; }
     try {
       var img = new Image();
       img.onload = function () {
         try {
-          var S = 2, CW = W * S, CH = H * S + 70, c = document.createElement("canvas");
+          var S = 2, LINE = 34, CW = W * S, CH = H * S + 36 + LINE * Math.max(1, labels.length), c = document.createElement("canvas");
           c.width = CW; c.height = CH;
           var g = c.getContext("2d");
           g.fillStyle = "#FAF6F2"; g.fillRect(0, 0, CW, CH);
           g.drawImage(img, 0, 0, CW, H * S);
-          var px = x * S, py = y * S;
-          g.lineWidth = 3; g.strokeStyle = "#fff"; g.beginPath(); g.arc(px, py, 20, 0, 7); g.stroke();
-          g.lineWidth = 1.5; g.strokeStyle = "#B50438"; g.beginPath(); g.arc(px, py, 20, 0, 7); g.stroke();
-          g.fillStyle = "#3a231d"; g.beginPath(); g.arc(px, py, MOLE_R * S, 0, 7); g.fill();
+          pts.forEach(function (p, i) {
+            var px = p[0] * S, py = p[1] * S;
+            g.lineWidth = 3; g.strokeStyle = "#fff"; g.beginPath(); g.arc(px, py, 20, 0, 7); g.stroke();
+            g.lineWidth = 1.5; g.strokeStyle = "#B50438"; g.beginPath(); g.arc(px, py, 20, 0, 7); g.stroke();
+            g.fillStyle = "#3a231d"; g.beginPath(); g.arc(px, py, MOLE_R * S, 0, 7); g.fill();
+            if (pts.length > 1) {
+              g.font = "700 22px Helvetica, Arial, sans-serif"; g.textAlign = "center";
+              g.lineWidth = 5; g.strokeStyle = "#B50438"; g.strokeText(String(i + 1), px + 30, py - 16);
+              g.fillStyle = "#fff"; g.fillText(String(i + 1), px + 30, py - 16);
+            }
+          });
           g.fillStyle = "#2A2224"; g.font = "500 22px Helvetica, Arial, sans-serif"; g.textAlign = "center";
-          g.fillText(label, CW / 2, H * S + 44);
+          labels.forEach(function (l, i) {
+            g.fillText((labels.length > 1 ? (i + 1) + ". " : "") + l, CW / 2, H * S + 40 + LINE * i);
+          });
           c.toBlob(function (b) { cb(b || null); }, "image/jpeg", 0.8);
         } catch (e) { cb(null); }
       };
@@ -92,5 +125,5 @@
     } catch (e) { cb(null); }
   }
 
-  window.RBMark = { clampPoint: clampPoint, describe: describe, svg: svg, png: png, onSkin: onSkin };
+  window.RBMark = { clampPoint: clampPoint, describe: describe, svg: svg, png: png, onSkin: onSkin, parsePoints: parsePoints, pointsParam: pointsParam, MAX: MAX };
 })();

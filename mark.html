@@ -19,7 +19,7 @@
 <body>
   <main class="mark-map">
     <div>
-      <p class="mark-map__kicker">Beauty mark spot<br><span lang="ar">مكان الشامة</span></p>
+      <p class="mark-map__kicker">Beauty mark spots<br><span lang="ar">أماكن الشامة</span></p>
       <div class="mark-map__face"></div>
       <h1 class="mark-map__en">No spot chosen</h1>
       <p class="mark-map__ar" dir="rtl" lang="ar" style="font-family:'El Messiri',serif;font-size:22px;color:var(--charcoal)"></p>
@@ -29,13 +29,14 @@
   <script src="js/markzone.js"></script>
   <script>
   (function(){
-    var P=new URLSearchParams(location.search), pt=window.RBMark.clampPoint(P.get('x'),P.get('y'));
+    var M=window.RBMark, P=new URLSearchParams(location.search), pts=M.parsePoints(P.get('m'));
+    if(!pts.length){var one=M.clampPoint(P.get('x'),P.get('y')); if(one) pts=[one];}
     var face=document.querySelector('.mark-map__face');
-    if(!pt){ face.innerHTML=window.RBMark.svg(null,null); return; }
-    var d=window.RBMark.describe(pt[0],pt[1]);
-    face.innerHTML=window.RBMark.svg(pt[0],pt[1],' role="img" aria-label="'+d.en+'"');
-    document.querySelector('.mark-map__en').textContent=d.en;
-    document.querySelector('.mark-map__ar').textContent=d.ar;
+    if(!pts.length){ face.innerHTML=M.svg(null,null); return; }
+    var many=pts.length>1, ds=pts.map(function(p){return M.describe(p[0],p[1]);});
+    face.innerHTML=M.svg(pts,' role="img" aria-label="'+ds.map(function(d){return d.en;}).join('; ')+'"');
+    document.querySelector('.mark-map__en').innerHTML=ds.map(function(d,i){return (many?(i+1)+'. ':'')+d.en;}).join('<br>');
+    document.querySelector('.mark-map__ar').innerHTML=ds.map(function(d,i){return (many?(i+1)+'. ':'')+d.ar;}).join('<br>');
   })();
   </script>
 </body>

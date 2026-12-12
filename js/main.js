@@ -34,6 +34,11 @@
     $$("[data-i18n-words]").forEach(function (el) {
       el.dataset.words = l === "ar" && AR[el.dataset.i18nWords] ? AR[el.dataset.i18nWords] : el.dataset.enWords;
     });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      if (el.dataset.enAria == null) el.dataset.enAria = el.getAttribute("aria-label") || "";
+      var key = el.dataset.i18nAria;
+      el.setAttribute("aria-label", l === "ar" && AR[key] ? AR[key] : el.dataset.enAria);
+    });
     var tKey = document.body.dataset.titleAr;
     document.title = l === "ar" && tKey ? tKey : enTitle;
     $$(".lang-toggle").forEach(function (b) {
@@ -275,6 +280,17 @@
       });
     });
   }
+
+  /* ------------------------------------------------------------------
+     Back arrow: go back within the site, otherwise to the home page
+     ------------------------------------------------------------------ */
+  $$("[data-back]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin && document.referrer !== location.href; } catch (err) {}
+      if (same && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  });
 
   /* ------------------------------------------------------------------
      Language toggle with a crimson curtain

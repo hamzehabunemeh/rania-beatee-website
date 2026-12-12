@@ -28,8 +28,10 @@
   <!-- Header -->
   <header class="header">
     <div class="container">
+      <a href="index.html" class="back-btn" data-back aria-label="Back" data-i18n-aria="nav.back"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="index.html" class="logo" aria-label="Rania Beauté home">RANIA BEAUTÉ</a>
       <nav class="nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
         <a href="index.html#about" data-i18n="nav.about">About</a>
         <a href="services.html" data-i18n="nav.services">Services</a>
         <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
@@ -47,6 +49,7 @@
   </header>
 
   <div class="mobile-menu" aria-hidden="true">
+    <a class="mm-link" href="index.html" data-i18n="nav.home">Home</a>
     <a class="mm-link" href="index.html#about" data-i18n="nav.about">About</a>
     <a class="mm-link" href="services.html" data-i18n="nav.services">Services</a>
     <a class="mm-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
@@ -76,7 +79,7 @@
         <div class="sp-group__head">
           <span class="sp-group__num">01</span>
           <h2 class="display h2 split" data-i18n="svc.brows.t">Brows</h2>
-          <p class="sp-group__desc reveal" data-i18n="sp.brows.d">Brows frame the whole face. Rania designs every brow around your bone structure, skin and natural hair, so the result looks like your own brows on their very best day.</p>
+          <p class="sp-group__desc reveal" data-i18n="sp.brows.d">Brows define the whole face. Rania designs every brow around your bone structure, skin and natural hair, so the result looks like your own brows on their very best day.</p>
           <div class="reveal"><a href="booking.html?service=brows" class="btn btn-ghost magnetic"><span data-i18n="sp.bookGroup">Book an appointment</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </div>
         <ul class="sp-list">
@@ -99,7 +102,7 @@
           <li class="sp-item reveal" data-delay="2">
             <span class="sp-item__num">01.3</span>
             <div class="sp-item__body">
-              <h3 class="sp-item__name" data-i18n="s.threading">Threading</h3>
+              <h3 class="sp-item__name" data-i18n="s.threading">Brow threading</h3>
               <p class="sp-item__desc" data-i18n="sp.brows-threading.d">Clean, precise shaping with thread to tidy the brow and keep the line you love between appointments.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=brows-threading"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -108,7 +111,7 @@
             <span class="sp-item__num">01.4</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.regrowth">Brow hair regrowth</h3>
-              <p class="sp-item__desc" data-i18n="sp.brows-regrowth.d">A dedicated treatment for thin or over-plucked brows, aimed at encouraging your own brow hairs to grow back fuller.</p>
+              <p class="sp-item__desc" data-i18n="sp.brows-regrowth.d">A dedicated treatment for thin brows or brows that have lost a lot of hair, aimed at encouraging your own brow hairs to grow back fuller.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=brows-regrowth"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -120,7 +123,7 @@
         <div class="sp-group__head">
           <span class="sp-group__num">02</span>
           <h2 class="display h2 split" data-i18n="svc.lips.t">Lips</h2>
-          <p class="sp-group__desc reveal" data-i18n="sp.lips.d">Soft colour and definition that look like your lips, only fresher. No heavy outline and no harsh lipstick effect, just a healthy, even tone.</p>
+          <p class="sp-group__desc reveal" data-i18n="sp.lips.d">Complete beauty care for your lips through permanent makeup techniques, to correct pigmentation, improve colour and define the lip line, while keeping a natural, harmonious look that reflects your beauty.</p>
           <div class="reveal"><a href="booking.html?service=lips" class="btn btn-ghost magnetic"><span data-i18n="sp.bookGroup">Book an appointment</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </div>
         <ul class="sp-list">
@@ -128,15 +131,15 @@
             <span class="sp-item__num">02.1</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.lipblush">Lip blush</h3>
-              <p class="sp-item__desc" data-i18n="sp.lips-blush.d">A light wash of pigment that evens out lip colour and softly defines the shape. Once healed, it looks like a tinted balm.</p>
+              <p class="sp-item__desc" data-i18n="sp.lips-blush.d">A light wash of pigment that evens out lip colour and softly defines the shape, for a natural look like a tinted balm.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=lips-blush"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
           <li class="sp-item reveal" data-delay="1">
             <span class="sp-item__num">02.2</span>
             <div class="sp-item__body">
-              <h3 class="sp-item__name" data-i18n="s.lipdark">Dark lip lightening</h3>
-              <p class="sp-item__desc" data-i18n="sp.lips-dark.d">For naturally dark or uneven lips: warm-toned pigment neutralises the darkness and brings back a fresh, rosy tone.</p>
+              <h3 class="sp-item__name" data-i18n="s.lipdark">Lip pigment lightening</h3>
+              <p class="sp-item__desc" data-i18n="sp.lips-dark.d">We lighten dark lips and soften pigmentation to bring back their natural, even colour.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=lips-dark"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -148,7 +151,7 @@
         <div class="sp-group__head">
           <span class="sp-group__num">03</span>
           <h2 class="display h2 split" data-i18n="svc.eyes.t">Eyes</h2>
-          <p class="sp-group__desc reveal" data-i18n="sp.eyes.d">A fine line along the lashes that makes your eyes look awake and your lashes look fuller, with no makeup at all.</p>
+          <p class="sp-group__desc reveal" data-i18n="sp.eyes.d">A fine line along the lashes that makes your eyes look naturally defined and your lashes look fuller, with no makeup at all.</p>
           <div class="reveal"><a href="booking.html?service=eyes" class="btn btn-ghost magnetic"><span data-i18n="sp.bookGroup">Book an appointment</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </div>
         <ul class="sp-list">
@@ -156,7 +159,7 @@
             <span class="sp-item__num">03.1</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.eyeliner">Eyeliner</h3>
-              <p class="sp-item__desc" data-i18n="sp.eyes-liner.d">From a barely-there lash enhancement to a soft, defined line, designed to suit your eye shape and stay in place every morning.</p>
+              <p class="sp-item__desc" data-i18n="sp.eyes-liner.d">From a barely-there lash enhancement to a soft, defined line, designed to suit your eye shape and made to last.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=eyes-liner"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -176,7 +179,7 @@
             <span class="sp-item__num">04.1</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.beautymark">Beauty mark</h3>
-              <p class="sp-item__desc" data-i18n="sp.skin-beautymark.d">A single, perfectly placed mark, designed with you so it looks like it was always there.</p>
+              <p class="sp-item__desc" data-i18n="sp.skin-beautymark.d">A perfectly placed mark, designed with you so it looks like it was always there.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=skin-beautymark"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -196,8 +199,16 @@
             </div>
             <a class="sp-item__book" href="booking.html?service=skin-scar"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="sp-item reveal" data-delay="3">
+          <li class="sp-item reveal" data-delay="2">
             <span class="sp-item__num">04.4</span>
+            <div class="sp-item__body">
+              <h3 class="sp-item__name" data-i18n="s.scartreat">Scar treatment</h3>
+              <p class="sp-item__desc" data-i18n="sp.skin-scartreat.d">Every case has its own treatment that suits it, so we assess the scar at your consultation and choose the right approach for you.</p>
+            </div>
+            <a class="sp-item__book" href="booking.html?service=skin-scartreat"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+          <li class="sp-item reveal" data-delay="3">
+            <span class="sp-item__num">04.5</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.camouflage">Skin camouflage</h3>
               <p class="sp-item__desc" data-i18n="sp.skin-camouflage.d">Careful pigment work to even out lighter or uneven patches of skin, matched to your own skin tone.</p>
@@ -205,10 +216,10 @@
             <a class="sp-item__book" href="booking.html?service=skin-camouflage"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
           <li class="sp-item reveal" data-delay="3">
-            <span class="sp-item__num">04.5</span>
+            <span class="sp-item__num">04.6</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.areola">Areola</h3>
-              <p class="sp-item__desc" data-i18n="sp.skin-areola.d">Areola restoration after surgery, with natural colour and dimension. Free of charge for breast cancer survivors.</p>
+              <p class="sp-item__desc" data-i18n="sp.skin-areola.d">Areola restoration after surgery, with natural colour and dimension. Free of charge for breast cancer survivors during October only.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=skin-areola"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -220,15 +231,15 @@
         <div class="sp-group__head">
           <span class="sp-group__num">05</span>
           <h2 class="display h2 split" data-i18n="svc.removal.t">Removal</h2>
-          <p class="sp-group__desc reveal" data-i18n="sp.removal.d">Gentle, gradual removal of old or unwanted tattoos and pigment, on the face and body. Session by session, the old ink lets go.</p>
+          <p class="sp-group__desc reveal" data-i18n="sp.removal.d">Our removal treatments gradually clear unwanted tattoos and pigmentation on the face and body, using specialised techniques that restore the skin's natural look and clarity.</p>
           <div class="reveal"><a href="booking.html?service=removal" class="btn btn-ghost magnetic"><span data-i18n="sp.bookGroup">Book an appointment</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </div>
         <ul class="sp-list">
           <li class="sp-item reveal">
             <span class="sp-item__num">05.1</span>
             <div class="sp-item__body">
-              <h3 class="sp-item__name" data-i18n="s.tattooremoval">Tattoo removal</h3>
-              <p class="sp-item__desc" data-i18n="sp.removal-tattoo.d">For unwanted permanent makeup and small tattoos, like old brow or eyeliner work, lifted gradually over a series of sessions.</p>
+              <h3 class="sp-item__name" data-i18n="s.tattooremoval">Brow tattoo removal</h3>
+              <p class="sp-item__desc" data-i18n="sp.removal-tattoo.d">Removal of old or unwanted brow tattoos, gradually over a series of sessions, so the skin is clear and ready for a fresh start.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=removal-tattoo"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -236,7 +247,7 @@
             <span class="sp-item__num">05.2</span>
             <div class="sp-item__body">
               <h3 class="sp-item__name" data-i18n="s.bodytattoo">Body tattoo removal</h3>
-              <p class="sp-item__desc" data-i18n="sp.removal-body.d">Fading body tattoos you have outgrown, to clear the skin or make room for a new design, at a pace that respects your skin.</p>
+              <p class="sp-item__desc" data-i18n="sp.removal-body.d">Removal of unwanted body tattoos with specialised techniques that break down the pigment and clear it gradually, restoring the skin's natural look.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=removal-body"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
@@ -271,8 +282,8 @@
           <li class="sp-item reveal" data-delay="1">
             <span class="sp-item__num">06.2</span>
             <div class="sp-item__body">
-              <h3 class="sp-item__name" data-i18n="s.beard">Beard micropigmentation</h3>
-              <p class="sp-item__desc" data-i18n="sp.hair-beard.d">Tiny hair-like dots that fill patchy areas and sharpen the beard line, for a fuller, groomed-looking beard.</p>
+              <h3 class="sp-item__name" data-i18n="s.beard">Beard gap filling</h3>
+              <p class="sp-item__desc" data-i18n="sp.hair-beard.d">Tiny hair-like dots that fill the gaps in the beard and sharpen its line, for a fuller, groomed-looking beard.</p>
             </div>
             <a class="sp-item__book" href="booking.html?service=hair-beard"><span data-i18n="sp.book">Book</span> <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>

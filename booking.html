@@ -28,8 +28,10 @@
   <!-- Header -->
   <header class="header header--light">
     <div class="container">
+      <a href="index.html" class="back-btn" data-back aria-label="Back" data-i18n-aria="nav.back"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="index.html" class="logo" aria-label="Rania Beauté home">RANIA BEAUTÉ</a>
       <nav class="nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
         <a href="index.html#about" data-i18n="nav.about">About</a>
         <a href="services.html" data-i18n="nav.services">Services</a>
         <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
@@ -47,6 +49,7 @@
   </header>
 
   <div class="mobile-menu" aria-hidden="true">
+    <a class="mm-link" href="index.html" data-i18n="nav.home">Home</a>
     <a class="mm-link" href="index.html#about" data-i18n="nav.about">About</a>
     <a class="mm-link" href="services.html" data-i18n="nav.services">Services</a>
     <a class="mm-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
@@ -100,10 +103,10 @@
             <div class="svc-wrap">
               <label class="field svc-q" style="margin-bottom:14px;display:block"><span data-i18n="book.services">Which treatment would you like?</span> <span class="req" style="color:var(--crimson)">*</span></label>
               <div class="svc-group"><h5 data-i18n="book.g.brows">Brows</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="brows-microblading" data-label="Microblading"><span data-i18n="s.microblading">Microblading</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-correction" data-label="Brow colour correction"><span data-i18n="s.browcorrection">Brow colour correction</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-threading" data-label="Brow threading"><span data-i18n="s.threading">Brow threading</span></label><label class="chip"><input type="checkbox" name="svc" value="brows-regrowth" data-label="Brow hair regrowth"><span data-i18n="s.regrowth">Brow hair regrowth</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.lips">Lips &amp; eyes</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="lips-blush" data-label="Lip blush"><span data-i18n="s.lipblush">Lip blush</span></label><label class="chip"><input type="checkbox" name="svc" value="lips-dark" data-label="Dark lip lightening"><span data-i18n="s.lipdark">Dark lip lightening</span></label><label class="chip"><input type="checkbox" name="svc" value="eyes-liner" data-label="Eyeliner"><span data-i18n="s.eyeliner">Eyeliner</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.skin">Skin &amp; scars</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="skin-beautymark" data-label="Beauty mark"><span data-i18n="s.beautymark">Beauty mark</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-freckles" data-label="Freckles"><span data-i18n="s.freckles">Freckles</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-scar" data-label="Scar camouflage"><span data-i18n="s.scar">Scar camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-camouflage" data-label="Skin camouflage"><span data-i18n="s.camouflage">Skin camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-areola" data-label="Areola (free for cancer survivors)"><span data-i18n="book.areolaNote">Areola (free for cancer survivors)</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.removal">Removal</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="removal-tattoo" data-label="Tattoo removal"><span data-i18n="s.tattooremoval">Tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-body" data-label="Body tattoo removal"><span data-i18n="s.bodytattoo">Body tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-spots" data-label="Body dark spots"><span data-i18n="s.bodyspots">Body dark spots</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-package" data-label="Removal package"><span data-i18n="s.removalpkg">Removal package</span></label></div></div>
-              <div class="svc-group"><h5 data-i18n="book.g.hair">Hair</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="hair-hairline" data-label="Hairline"><span data-i18n="s.hairline">Hairline</span></label><label class="chip"><input type="checkbox" name="svc" value="hair-beard" data-label="Beard micropigmentation"><span data-i18n="s.beard">Beard micropigmentation</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.lips">Lips &amp; eyes</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="lips-blush" data-label="Lip blush"><span data-i18n="s.lipblush">Lip blush</span></label><label class="chip"><input type="checkbox" name="svc" value="lips-dark" data-label="Lip pigment lightening"><span data-i18n="s.lipdark">Lip pigment lightening</span></label><label class="chip"><input type="checkbox" name="svc" value="eyes-liner" data-label="Eyeliner"><span data-i18n="s.eyeliner">Eyeliner</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.skin">Skin &amp; scars</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="skin-beautymark" data-label="Beauty mark"><span data-i18n="s.beautymark">Beauty mark</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-freckles" data-label="Freckles"><span data-i18n="s.freckles">Freckles</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-scar" data-label="Scar camouflage"><span data-i18n="s.scar">Scar camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-scartreat" data-label="Scar treatment"><span data-i18n="s.scartreat">Scar treatment</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-camouflage" data-label="Skin camouflage"><span data-i18n="s.camouflage">Skin camouflage</span></label><label class="chip"><input type="checkbox" name="svc" value="skin-areola" data-label="Areola (free for cancer survivors in October)"><span data-i18n="book.areolaNote">Areola (free for cancer survivors in October only)</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.removal">Removal</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="removal-tattoo" data-label="Brow tattoo removal"><span data-i18n="s.tattooremoval">Brow tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-body" data-label="Body tattoo removal"><span data-i18n="s.bodytattoo">Body tattoo removal</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-spots" data-label="Body dark spots"><span data-i18n="s.bodyspots">Body dark spots</span></label><label class="chip"><input type="checkbox" name="svc" value="removal-package" data-label="Removal package"><span data-i18n="s.removalpkg">Removal package</span></label></div></div>
+              <div class="svc-group"><h5 data-i18n="book.g.hair">Hair</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="hair-hairline" data-label="Hairline"><span data-i18n="s.hairline">Hairline</span></label><label class="chip"><input type="checkbox" name="svc" value="hair-beard" data-label="Beard gap filling"><span data-i18n="s.beard">Beard gap filling</span></label></div></div>
               <div class="svc-group"><h5 data-i18n="book.g.care">Consultation &amp; follow-up</h5><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="care-consultation" data-label="Consultation"><span data-i18n="s.consultation">Consultation</span></label><label class="chip"><input type="checkbox" name="svc" value="care-touchup" data-label="Touch-up / retouch"><span data-i18n="s.touchup">Touch-up / retouch</span></label><label class="chip"><input type="checkbox" name="svc" value="care-checkup" data-label="Check-up"><span data-i18n="s.checkup">Check-up</span></label></div></div>
               <div class="form__error" data-i18n="book.pickOne">Please choose at least one treatment.</div>
             </div>
@@ -125,10 +128,11 @@
                 <input type="date" id="f-date" name="Preferred date" required>
                 <div class="form__error" data-i18n="book.required">This field is required.</div>
               </div>
-              <div class="field field--plain">
-                <label data-i18n="book.time">Preferred time</label>
-                <div class="chips"><label class="chip"><input type="radio" name="Time" value="Morning 10-12"><span data-i18n="book.t.morning">Morning (10–12)</span></label><label class="chip"><input type="radio" name="Time" value="Midday 12-3"><span data-i18n="book.t.noon">Midday (12–3)</span></label><label class="chip"><input type="radio" name="Time" value="Afternoon 3-7"><span data-i18n="book.t.afternoon">Afternoon (3–7)</span></label><label class="chip"><input type="radio" name="Time" value="Any time" checked><span data-i18n="book.t.any">Any time</span></label></div>
-              </div>
+            </div>
+            <div class="field field--plain time-wrap">
+              <label><span data-i18n="book.time">Choose your time</span> <span class="req">*</span></label>
+              <div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="Time" value="10:00 AM"><span data-i18n="book.h10">10:00 AM</span></label><label class="chip"><input type="radio" name="Time" value="11:00 AM"><span data-i18n="book.h11">11:00 AM</span></label><label class="chip"><input type="radio" name="Time" value="12:00 PM"><span data-i18n="book.h12">12:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="1:00 PM"><span data-i18n="book.h13">1:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="2:00 PM"><span data-i18n="book.h14">2:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="3:00 PM"><span data-i18n="book.h15">3:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="4:00 PM"><span data-i18n="book.h16">4:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="5:00 PM"><span data-i18n="book.h17">5:00 PM</span></label><label class="chip"><input type="radio" name="Time" value="6:00 PM"><span data-i18n="book.h18">6:00 PM</span></label></div>
+              <div class="form__error" data-i18n="book.timeErr">Please choose a time that suits you.</div>
             </div>
           </fieldset>
 
@@ -162,10 +166,10 @@
           <div class="mark-pick" hidden>
             <div class="mark-pick__face" aria-hidden="true"></div>
             <div class="mark-pick__text">
-              <span class="mark-pick__label" data-i18n="mark.your">Your spot:</span>
+              <span class="mark-pick__label" data-i18n="mark.your">Your choice:</span>
               <b class="mark-pick__name"></b>
-              <small data-i18n="mark.sent">Rania will receive this map with your booking, and will fine-tune the spot with you at the appointment.</small>
-              <a href="index.html#beauty-mark" class="mark-pick__change" data-i18n="mark.change">Change spot</a>
+              <small data-i18n="mark.sent">Rania will receive this map with your booking, and will find the ideal placement with you at the appointment.</small>
+              <a href="index.html#beauty-mark" class="mark-pick__change" data-i18n="mark.change">Change spots</a>
             </div>
           </div>
 
@@ -182,7 +186,7 @@
             </div>
             <label class="check" style="margin-bottom:16px"><input type="checkbox" name="Health note" value="Yes, please ask me"><span data-i18n="book.health">I'm pregnant, breastfeeding or have a health condition Rania should know about (we'll ask you privately).</span></label>
             <div class="field field--plain policy-wrap">
-              <label class="check"><input type="checkbox" name="Policy accepted" value="Yes" required><span data-i18n="book.policy">I agree to the booking policy: please cancel or reschedule as early as possible, and late arrival may shorten the session.</span></label>
+              <label class="check"><input type="checkbox" name="Policy accepted" value="Yes" required><span data-i18n="book.policy">I agree to the booking policy: please cancel or reschedule as early as possible.</span></label>
               <div class="form__error" data-i18n="book.policyErr">Please accept the booking policy.</div>
             </div>
           </fieldset>
@@ -209,32 +213,37 @@
     var map={brows:'brows-microblading',lips:'lips-blush',eyes:'eyes-liner',skin:'skin-beautymark',beautymark:'skin-beautymark',removal:'removal-tattoo',hair:'hair-hairline',hairline:'hair-hairline',beard:'hair-beard',areola:'skin-areola'};
     var q=new URLSearchParams(location.search).get('service');
     if(q&&/^[a-z-]+$/.test(q)){var c=f.querySelector('input[name=svc][value="'+(map[q]||q)+'"]'); if(c) c.checked=true;}
-    // beauty mark spot from the face on the home page (?mx=&my=)
-    var P=new URLSearchParams(location.search), M=window.RBMark, pt=M&&M.clampPoint(P.get('mx'),P.get('my')), markPng=null;
+    // beauty mark spots from the face on the home page (?m=x-y_x-y, or the older ?mx=&my=)
+    var P=new URLSearchParams(location.search), M=window.RBMark, pts=[], markPng=null;
+    if(M){pts=M.parsePoints(P.get('m')); if(!pts.length){var one=M.clampPoint(P.get('mx'),P.get('my')); if(one) pts=[one];}}
+    var pt=pts.length?pts[0]:null;
     var mSpot=f.querySelector('input[name="Beauty mark spot"]'), mMap=f.querySelector('input[name="Beauty mark map"]'), pick=f.querySelector('.mark-pick');
     function showMark(){
-      if(!pt) return;
-      var d=M.describe(pt[0],pt[1]), ar=document.documentElement.lang==='ar';
-      pick.querySelector('.mark-pick__name').textContent=ar?d.youAr:d.youEn;
-      mSpot.value=d.en+' / '+d.ar+' (point '+pt[0]+','+pt[1]+' on the website photo)';
+      if(!pts.length) return;
+      var ar=document.documentElement.lang==='ar', many=pts.length>1;
+      var ds=pts.map(function(p){return M.describe(p[0],p[1]);});
+      var nm=pick.querySelector('.mark-pick__name'); nm.textContent=''; nm.classList.toggle('is-many',many);
+      ds.forEach(function(d,i){var sp=document.createElement('span'); sp.textContent=(many?(i+1)+'. ':'')+(ar?d.youAr:d.youEn); nm.appendChild(sp);});
+      mSpot.value=ds.map(function(d,i){return (many?(i+1)+') ':'')+d.en+' / '+d.ar+' (point '+pts[i][0]+','+pts[i][1]+')';}).join('; ')+' on the website photo';
     }
     if(pt){
       pick.hidden=false; mSpot.disabled=false; mMap.disabled=false;
-      pick.querySelector('.mark-pick__face').innerHTML=M.svg(pt[0],pt[1],' role="img"');
-      mMap.value=new URL('mark.html?x='+pt[0]+'&y='+pt[1],location.href).href;
+      pick.querySelector('.mark-pick__face').innerHTML=M.svg(pts,' role="img"');
+      mMap.value=new URL('mark.html?m='+M.pointsParam(pts),location.href).href;
       showMark(); document.addEventListener('rb:lang',showMark);
-      M.png(pt[0],pt[1],M.describe(pt[0],pt[1]).en,function(b){markPng=b;});
+      M.png(pts,pts.map(function(p){return M.describe(p[0],p[1]).en;}),function(b){markPng=b;});
     }
     // file name
     var file=f.querySelector('input[name=attachment]');
     file.addEventListener('change',function(){var n=f.querySelector('.file-name'); if(file.files[0]){n.textContent=file.files[0].name;n.removeAttribute('data-i18n');}});
-    function invalid(el,bad){var w=el.closest('.field, .svc-wrap, .policy-wrap'); if(w) w.classList.toggle('is-invalid',bad); return bad;}
+    function invalid(el,bad){var w=el.closest('.policy-wrap, .field, .svc-wrap'); if(w) w.classList.toggle('is-invalid',bad); return bad;}
     f.addEventListener('submit',function(e){
       var bad=false;
       var svcs=[].slice.call(f.querySelectorAll('input[name=svc]:checked'));
       bad=invalid(f.querySelector('.svc-wrap .chips'),!svcs.length)||bad;
       ['#f-name','#f-phone','#f-date'].forEach(function(s){var el=f.querySelector(s); bad=invalid(el,!el.value.trim())||bad;});
       var em=f.querySelector('#f-email'); bad=invalid(em,!!em.value&&!em.checkValidity())||bad;
+      var tm=f.querySelector('.time-wrap'); var tOk=!!f.querySelector('input[name=Time]:checked'); tm.classList.toggle('is-invalid',!tOk); bad=!tOk||bad;
       var pol=f.querySelector('input[name="Policy accepted"]'); bad=invalid(pol,!pol.checked)||bad;
       if(bad){e.preventDefault(); var first=f.querySelector('.is-invalid'); if(first) first.scrollIntoView({behavior:'smooth',block:'center'}); return;}
       f.querySelector('input[name=Services]').value=svcs.map(function(c){return c.dataset.label;}).join(', ');
