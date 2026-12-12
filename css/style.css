@@ -1162,3 +1162,50 @@ html[lang="ar"] .time-wrap .chip span { min-width: 104px; font-size: 15px; }
 .time-wrap.is-invalid .chip span { border-color: rgba(181,4,56,.55); }
 .mark-pick__name span { display: block; }
 .mark-pick__name.is-many { font-size: 19px; line-height: 1.45; }
+
+/* ===========================================================
+   2026-12-12: product catalogue (Closet + Unseen)
+   =========================================================== */
+.cat-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto clamp(50px, 7vw, 90px); }
+.cat-chips a { padding: 11px 24px; border: 1px solid rgba(110,10,38,.35); border-radius: 999px; color: var(--wine); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; transition: background .3s, color .3s; }
+html[lang="ar"] .cat-chips a { letter-spacing: 0; font-size: 16px; text-transform: none; }
+.cat-chips a:hover { background: var(--crimson); border-color: var(--crimson); color: var(--ivory); }
+.cat-sec { scroll-margin-top: calc(var(--header-h) + 20px); }
+.cat-sec + .cat-sec { margin-top: clamp(80px, 10vw, 140px); }
+.cat-sec__head { display: flex; align-items: baseline; justify-content: center; gap: 14px; margin-bottom: clamp(30px, 4vw, 50px); text-align: center; }
+.cat-sec__head .h2 { margin: 0; color: var(--wine); }
+.cat-sec__count { font-family: var(--f-display); font-style: italic; color: var(--gold-ink); font-size: 20px; }
+.cat-sec__head::before, .cat-sec__head::after { content: ""; flex: 0 1 90px; height: 1px; background: var(--gold); align-self: center; opacity: .7; }
+
+.prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); }
+.prod { margin: 0; display: flex; flex-direction: column; }
+.prod__media { position: relative; display: block; padding: 0; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: var(--blush-soft); cursor: zoom-in; }
+.prod__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform 1.2s var(--ease-out); }
+.prod__media::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(201,162,126,.0); border-radius: 6px; transition: border-color .5s; pointer-events: none; }
+.prod__media:hover img { transform: scale(1.05); }
+.prod__media:hover::after { border-color: rgba(201,162,126,.9); }
+.prod__media:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+.prod__info { flex: 1; text-align: center; padding: 16px 6px 0; }
+.prod__name { font-family: var(--f-display); font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); margin: 0; line-height: 1.2; color: var(--charcoal); }
+.prod__type { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.prod__order { margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 999px; background: var(--crimson); color: var(--ivory); font-size: 14px; font-weight: 500; letter-spacing: .04em; transition: background .3s, transform .3s; }
+html[lang="ar"] .prod__order { font-size: 15px; letter-spacing: 0; }
+.prod__order svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.prod__order:hover { background: var(--wine); transform: translateY(-2px); }
+
+/* Unseen: taupe theme, bigger cards */
+.prod-grid--unseen { grid-template-columns: repeat(5, 1fr); }
+.theme-unseen .prod__media { aspect-ratio: 1; background: #fff; border-radius: 999px 999px 6px 6px; border: 1px solid rgba(126,102,86,.25); }
+.theme-unseen .prod__media img { object-fit: contain; object-position: center; }
+.theme-unseen .prod__order { background: #7E6656; }
+.theme-unseen .prod__order:hover { background: #5C4A3D; }
+.theme-unseen .prod__media:hover::after { border-color: transparent; }
+
+@media (max-width: 1100px) { .prod-grid--unseen { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) {
+  .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .prod-grid--unseen { grid-template-columns: repeat(2, 1fr); }
+  .prod__order { padding: 11px 8px; font-size: 13px; gap: 6px; }
+  html[lang="ar"] .prod__order { font-size: 14px; }
+  .prod__order svg { width: 16px; height: 16px; }
+}
