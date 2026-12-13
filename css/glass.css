@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Glass effect (frosted glass) for buttons and icon buttons — preview
+   Loaded after style.css. Text stays solid and high-contrast; only the
+   button surface becomes translucent, blurred, with a soft sheen and a
+   thin champagne edge.
+   ========================================================================== */
+:root {
+  --glass-blur: blur(14px) saturate(115%);
+  --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 48%, rgba(255,255,255,0) 52%, rgba(255,255,255,.08) 100%);
+  --glass-edge: rgba(201, 162, 126, .65);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.10), 0 12px 30px -14px rgba(110, 10, 38, .55);
+}
+
+/* Shared glass surface */
+.btn,
+.lang-toggle,
+.menu-btn,
+.back-btn,
+.social,
+.wa-float,
+.prod__order,
+.service__go {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---- Main buttons ---- */
+.btn-primary {
+  background: var(--glass-sheen), rgba(181, 4, 56, .78);
+  border: 1px solid var(--glass-edge);
+  color: #fff;
+}
+.btn-primary::before { background: rgba(110, 10, 38, .92); }
+
+.btn-ghost {
+  background: var(--glass-sheen), color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid var(--glass-edge);
+}
+.btn-ghost::before { background: rgba(42, 34, 36, .92); }
+
+.btn-light {
+  background: var(--glass-sheen), rgba(255, 255, 255, .14);
+  border: 1px solid rgba(232, 208, 182, .75);
+  color: #fff;
+}
+.btn-light::before { background: rgba(250, 246, 242, .95); }
+
+/* Hero + CTA band: light frosted glass with crimson text */
+.hero .btn-primary,
+.cta-band .btn-primary {
+  background: var(--glass-sheen), rgba(250, 246, 242, .80);
+  border: 1px solid rgba(255, 255, 255, .85);
+  color: var(--crimson);
+}
+.hero .btn-primary::before { background: rgba(201, 162, 126, .95); }
+.cta-band .btn-primary::before { background: rgba(110, 10, 38, .92); }
+
+/* ---- Header controls ---- */
+.lang-toggle,
+.menu-btn,
+.back-btn {
+  background: var(--glass-sheen), rgba(255, 255, 255, .14);
+  border: 1px solid rgba(232, 208, 182, .75);
+  opacity: 1;
+}
+.menu-btn { border-radius: 50%; }
+.header.is-solid .lang-toggle,
+.header.is-solid .menu-btn,
+.header.is-solid .back-btn,
+.header--light .lang-toggle,
+.header--light .menu-btn,
+.header--light .back-btn {
+  background: var(--glass-sheen), rgba(255, 255, 255, .55);
+  border-color: var(--glass-edge);
+}
+.lang-toggle:hover { background: var(--glass-sheen), rgba(255, 255, 255, .28); }
+.back-btn:hover { background: var(--glass-sheen), rgba(181, 4, 56, .85); border-color: var(--glass-edge); color: #fff; }
+
+/* ---- Footer social icons (on wine) ---- */
+.social {
+  background: var(--glass-sheen), rgba(255, 255, 255, .10);
+  border: 1px solid rgba(201, 162, 126, .55);
+}
+.social:hover { background: var(--glass-sheen), rgba(250, 246, 242, .92); border-color: #fff; }
+
+/* ---- Floating WhatsApp ---- */
+.wa-float {
+  background: var(--glass-sheen), rgba(181, 4, 56, .80);
+  border: 1px solid var(--glass-edge);
+  color: #fff;
+  box-shadow: var(--glass-shadow), 0 18px 40px -14px rgba(110, 10, 38, .7);
+}
+
+/* ---- Catalogue "Order on WhatsApp" ---- */
+.prod__order {
+  background: var(--glass-sheen), rgba(181, 4, 56, .82);
+  border: 1px solid var(--glass-edge);
+  color: #fff;
+}
+.prod__order:hover { background: var(--glass-sheen), rgba(110, 10, 38, .90); }
+.theme-unseen .prod__order { background: var(--glass-sheen), rgba(126, 102, 86, .82); border-color: rgba(232, 214, 196, .8); }
+.theme-unseen .prod__order:hover { background: var(--glass-sheen), rgba(92, 74, 61, .92); }
+
+/* ---- Service card arrow ---- */
+.service__go {
+  background: var(--glass-sheen), rgba(255, 255, 255, .30);
+  border-color: var(--glass-edge);
+}
+
+/* Unseen hero buttons stay in the taupe family */
+.unseen-hero .btn-light { background: var(--glass-sheen), rgba(62, 50, 42, .22); border-color: rgba(255, 255, 255, .85); }
+
+/* Browsers without backdrop-filter: make surfaces a little more solid */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn-light, .lang-toggle, .menu-btn, .back-btn, .social { background-color: rgba(110, 10, 38, .45); }
+}
