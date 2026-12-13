@@ -39,4 +39,7 @@ The form posts to `https://formsubmit.co/hamzehabunemeh@gmail.com`.
 
 ## Publishing
 
-GitHub Pages serves the `main` branch root at https://hamzehabunemeh.github.io/rania-beatee-website/
+The site is hosted on **Cloudflare Workers** (static assets), deployed automatically by Workers Builds on every push to `main`.
+
+- `wrangler.jsonc` holds the Worker settings (name, compatibility date, assets folder). The deploy command in Cloudflare can be just `npx wrangler deploy`.
+- `.assetsignore` lists files that must **not** be published (`.git`, Wrangler cache, config, README). Add any new non-site file or folder there.
