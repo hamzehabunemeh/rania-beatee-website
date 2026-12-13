@@ -1,77 +1,119 @@
 /* ==========================================================================
-   Subtle glass finish for buttons and icon buttons
-   Loaded after style.css. Main "Book" / order buttons keep their solid
-   colours and only gain a faint top sheen. Secondary buttons and icon
-   buttons get a light frosted-glass surface with a thin champagne edge.
-   Text colours are unchanged so everything stays high-contrast.
+   Real-glass finish for buttons and icon buttons
+   Crisp, clear glass (no frosting): a bright double rim (outer line + inner
+   line with a dark gap), a diagonal specular reflection across the top half,
+   inner depth shadow and small light catches on the edges.
+   Booking / order buttons keep their solid fill so they stay the clear
+   primary action; the glass is layered on top. Text colours are unchanged.
    ========================================================================== */
 :root {
-  --glass-blur: blur(10px) saturate(110%);
-  --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 50%, rgba(255,255,255,0) 100%);
-  --glass-sheen-soft: linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 55%);
-  --glass-edge: rgba(201, 162, 126, .55);
-  --glass-inner: inset 0 1px 0 rgba(255,255,255,.22);
+  /* diagonal reflection band, hard edge like a real pane */
+  --g-band: linear-gradient(170deg,
+      rgba(255,255,255,.42) 0%,
+      rgba(255,255,255,.22) 36%,
+      rgba(255,255,255,.10) 47%,
+      rgba(255,255,255,0) 48%,
+      rgba(255,255,255,0) 82%,
+      rgba(255,255,255,.07) 100%);
+  /* light catches on the rim (top-left and bottom-right) */
+  --g-spark: radial-gradient(14px 6px at 16% 2px, rgba(255,255,255,.95), rgba(255,255,255,0) 100%),
+             radial-gradient(12px 5px at 86% calc(100% - 2px), rgba(255,255,255,.75), rgba(255,255,255,0) 100%);
+  /* outer bright rim colour */
+  --g-rim: rgba(255, 244, 232, .9);
+  /* double rim + depth (dark gap, thin inner line, inner shadow) */
+  --g-depth:
+      inset 0 0 0 2px rgba(40, 6, 18, .28),
+      inset 0 0 0 3px rgba(255, 255, 255, .42),
+      inset 0 -10px 16px -8px rgba(30, 4, 12, .35),
+      inset 0 10px 14px -10px rgba(255, 255, 255, .35);
+  --g-drop: 0 10px 24px -12px rgba(40, 6, 18, .55);
 }
 
-/* ---- Solid main buttons: same colours, faint sheen only ---- */
-.btn-primary,
-.prod__order,
-.wa-float {
-  background-image: var(--glass-sheen-soft);
-  box-shadow: var(--glass-inner);
+/* ---------- Text buttons (.btn): glass lives on ::after so the hover fill
+   (::before) slides underneath the reflection and rims ---------- */
+.btn {
+  border: 1.5px solid var(--g-rim);
+  box-shadow: var(--g-drop);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-.wa-float { box-shadow: var(--glass-inner), 0 18px 40px -14px rgba(110, 10, 38, .7); }
+.btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: var(--g-spark), var(--g-band);
+  box-shadow: var(--g-depth);
+  z-index: -1; pointer-events: none;
+}
 
-/* ---- Frosted glass: secondary buttons and icon buttons ---- */
-.btn-light,
-.btn-ghost,
+/* Primary (crimson) stays solid crimson glass */
+.btn-primary { background-color: var(--crimson); background-image: none; }
+
+/* Clear glass on crimson / video: barely tinted, see-through */
+.btn-light { background: rgba(255, 255, 255, .06); border-color: var(--g-rim); }
+
+/* Clear glass on light sections: darker rims so the pane reads on ivory */
+.btn-ghost {
+  background: rgba(255, 255, 255, .35);
+  border-color: rgba(125, 92, 58, .55);
+  box-shadow: 0 8px 20px -12px rgba(42, 34, 36, .35);
+}
+.btn-ghost::after {
+  background: var(--g-spark), linear-gradient(172deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 40%, rgba(255,255,255,0) 48%, rgba(255,255,255,0) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 0 3px rgba(201,162,126,.45), inset 0 -10px 16px -10px rgba(42,34,36,.18);
+}
+
+/* Ivory booking buttons (hero, CTA band): solid ivory glass, champagne rim */
+.hero .btn-primary,
+.cta-band .btn-primary {
+  background-color: var(--ivory);
+  border-color: rgba(201, 162, 126, .9);
+}
+.hero .btn-primary::after,
+.cta-band .btn-primary::after {
+  background: var(--g-spark), linear-gradient(172deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 40%, rgba(255,255,255,0) 48%, rgba(234,217,210,.0) 82%, rgba(234,217,210,.35) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), inset 0 0 0 3px rgba(201,162,126,.55), inset 0 -10px 16px -8px rgba(110,10,38,.16);
+}
+
+/* ---------- Icon buttons and pills ---------- */
 .lang-toggle,
 .menu-btn,
 .back-btn,
 .social,
 .service__go {
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-inner);
+  background: var(--g-spark), var(--g-band), rgba(255, 255, 255, .05);
+  border: 1.5px solid var(--g-rim);
+  box-shadow: var(--g-depth), var(--g-drop);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  opacity: 1;
 }
+.menu-btn { border-radius: 50%; }
 
-/* On crimson / video / wine */
-.btn-light,
-.lang-toggle,
-.menu-btn,
-.back-btn {
-  background: var(--glass-sheen), rgba(255, 255, 255, .07);
-  border-color: rgba(232, 208, 182, .6);
-}
-.menu-btn { border-radius: 50%; border: 1px solid rgba(232, 208, 182, .6); }
-
-/* Header once it turns light */
+/* Header after it turns light: glass with champagne rims */
 .header.is-solid .lang-toggle,
 .header.is-solid .menu-btn,
 .header.is-solid .back-btn,
 .header--light .lang-toggle,
 .header--light .menu-btn,
-.header--light .back-btn {
-  background: var(--glass-sheen), rgba(255, 255, 255, .4);
-  border-color: var(--glass-edge);
+.header--light .back-btn,
+.service__go {
+  background: var(--g-spark), linear-gradient(172deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 42%, rgba(255,255,255,0) 48%), rgba(255, 255, 255, .35);
+  border-color: rgba(125, 92, 58, .55);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), inset 0 0 0 3px rgba(201,162,126,.45), inset 0 -8px 12px -8px rgba(42,34,36,.2), 0 8px 18px -12px rgba(42,34,36,.35);
 }
 
-/* Ghost buttons on light sections */
-.btn-ghost {
-  background: var(--glass-sheen), color-mix(in srgb, currentColor 4%, transparent);
-  border-color: var(--glass-edge);
+/* Floating WhatsApp + catalogue order buttons: solid crimson glass */
+.wa-float,
+.prod__order {
+  background: var(--g-spark), var(--g-band), var(--crimson);
+  border: 1.5px solid var(--g-rim);
+  box-shadow: var(--g-depth), var(--g-drop);
+  color: #fff;
 }
+.wa-float { box-shadow: var(--g-depth), 0 18px 40px -14px rgba(110, 10, 38, .7); }
+.prod__order:hover { background: var(--g-spark), var(--g-band), var(--wine); }
+.theme-unseen .prod__order { background: var(--g-spark), var(--g-band), #7E6656; }
+.theme-unseen .prod__order:hover { background: var(--g-spark), var(--g-band), #5C4A3D; }
 
-/* Footer social icons */
-.social {
-  background: var(--glass-sheen), rgba(255, 255, 255, .05);
-  border-color: rgba(201, 162, 126, .45);
-}
-
-/* Service card arrow */
-.service__go { border-color: var(--glass-edge); }
-
-/* Hovers keep their original solid fills */
-.lang-toggle:hover { background: var(--glass-sheen), rgba(255, 255, 255, .16); }
-.back-btn:hover { background: var(--crimson); border-color: var(--crimson); }
-.social:hover { background: var(--ivory); border-color: var(--ivory); }
+/* Hovers: keep the glass layers, change only the tint underneath */
+.lang-toggle:hover { background: var(--g-spark), var(--g-band), rgba(255, 255, 255, .16); }
+.back-btn:hover { background: var(--g-spark), var(--g-band), var(--crimson); color: var(--ivory); }
+.social:hover { background: var(--g-spark), var(--g-band), var(--ivory); color: var(--wine); }
+.service:hover .service__go { background: var(--g-spark), var(--g-band), var(--ivory); }
