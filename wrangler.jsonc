@@ -1,0 +1,13 @@
+// Cloudflare Workers config for the Rania Beauté static site.
+// Deploy command in Cloudflare can be just:  npx wrangler deploy
+{
+  "name": "rania-beatee-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The site lives in the repo root; .assetsignore keeps .git, config and docs private.
+    "directory": "./",
+    // /booking serves booking.html, and /booking.html redirects to /booking.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

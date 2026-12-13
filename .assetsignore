@@ -1,0 +1,30 @@
+# Files Cloudflare must NOT publish as public assets.
+# Same syntax as .gitignore. Everything else in the repo root is served.
+
+# Git and CI
+.git
+.github
+.gitignore
+.gitattributes
+
+# Cloudflare / Wrangler config and cache
+.wrangler
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+.dev.vars*
+.env*
+
+# Tooling (not used by the site)
+node_modules
+package.json
+package-lock.json
+scripts
+
+# Docs and leftovers from other hosts
+README.md
+*.md
+.nojekyll
+netlify.toml
+.DS_Store
