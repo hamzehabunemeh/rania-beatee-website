@@ -87,7 +87,7 @@ window.RB_AR = {
 
   "results.eyebrow": "النتائج",
   "results.title": "قبل <em>و</em>بعد",
-  "results.lead": "اسحبي الخط لتشوفي الفرق. رح نضيف تحوّلات جديدة قريباً.",
+  "results.lead": "اسحبي الخط لتشوفي الفرق. نتائج حقيقية من استوديو رانيا.",
   "results.before": "قبل",
   "results.after": "بعد",
   "results.soon": "قريباً",

@@ -1209,3 +1209,19 @@ html[lang="ar"] .prod__order { font-size: 15px; letter-spacing: 0; }
   html[lang="ar"] .prod__order { font-size: 14px; }
   .prod__order svg { width: 16px; height: 16px; }
 }
+
+/* Before / After page: real photos grouped by service (Dec 14) */
+.ba--photo { aspect-ratio: 1 / 1; background: var(--blush); }
+.ba--photo .ba__side { background: var(--blush); }
+.ba--photo .ba__side img { pointer-events: none; -webkit-user-drag: none; }
+.ba-groups { display: grid; gap: clamp(64px, 8vw, 110px); }
+.ba-group[hidden] { display: none; }
+.ba-group__head { display: flex; align-items: center; gap: 22px; margin-bottom: clamp(24px, 3vw, 36px); }
+.ba-group__head h2 { margin: 0; white-space: nowrap; color: var(--wine); }
+.ba-group__line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--champagne), transparent); opacity: .7; }
+html[dir="rtl"] .ba-group__line { background: linear-gradient(270deg, var(--champagne), transparent); }
+.ba-group__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3vw, 40px); }
+.ba-group__grid--solo { grid-template-columns: minmax(0, 520px); justify-content: center; }
+@media (max-width: 900px) {
+  .ba-group__grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
