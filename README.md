@@ -23,7 +23,7 @@ English is the default. The **عربي / English** button switches the whole sit
 
 ## Booking form (FormSubmit)
 
-The form posts to `https://formsubmit.co/hamzehabunemeh@gmail.com`.
+The form posts to `https://formsubmit.co/raniabeaute2023@outlook.com`.
 
 1. The **first** time someone submits the form on the live site, FormSubmit sends an activation email to that address. Click the link in it once.
 2. After activating, FormSubmit shows a random alias for the address. You can replace the email in the `action` of `booking.html` with that alias so the address isn't visible in the page source.
