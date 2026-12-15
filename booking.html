@@ -87,11 +87,7 @@
           <div class="aside-card"><span data-i18n="book.help">Prefer to talk to us directly?</span><br><a href="https://wa.me/962770288888" target="_blank" rel="noopener" data-i18n="book.helpLink">Message us on WhatsApp</a> <span dir="ltr">+962 77 028 8888</span></div>
         </aside>
 
-        <form class="form reveal" id="booking-form" action="https://formsubmit.co/raniabeaute2023@outlook.com" method="POST" enctype="multipart/form-data" novalidate>
-          <input type="hidden" name="_subject" value="New booking request · Rania Beauté">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="">
+        <form class="form reveal" id="booking-form" action="/api/booking" method="POST" enctype="multipart/form-data" novalidate>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <input type="hidden" name="Services" value="">
           <input type="hidden" name="Language" value="">
@@ -193,6 +189,7 @@
           </fieldset>
 
           <div class="form__submit">
+            <p class="form__error form__send-err" role="alert" data-i18n="book.sendErr">Sorry, your request didn't go through. Please try again, or message us on WhatsApp: +962 77 028 8888.</p>
             <p class="form__note" data-i18n="book.note">This is a booking request, not a final confirmation. We'll contact you to confirm.</p>
             <p class="form__wait" data-i18n="book.wait" hidden>Sending your request, this takes a few seconds. Please keep this page open.</p>
             <button type="submit" class="btn btn-primary magnetic"><span class="submit-label" data-i18n="book.submit">Send booking request</span> <span class="arrow"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -205,8 +202,7 @@
   <script>
   (function(){
     var f=document.getElementById('booking-form'); if(!f) return;
-    var AR=window.RB_AR||{};
-    function t(k,en){return document.documentElement.lang==='ar'&&AR[k]?AR[k]:en;}
+    function t(k,en){var AR=window.RB_AR||{}; return document.documentElement.lang==='ar'&&AR[k]?AR[k]:en;}
     // min date = today
     var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
     f.querySelector('#f-date').min=d.toISOString().slice(0,10);
@@ -254,20 +250,34 @@
       if(pt&&bm&&!bm.checked){mSpot.disabled=true;mMap.disabled=true;}
       else if(pt&&markPng){try{var dt=new DataTransfer();dt.items.add(new File([markPng],'beauty-mark-spot.jpg',{type:'image/jpeg'}));spotFile.files=dt.files;spotFile.disabled=false;}catch(err){}}
       f.querySelector('input[name=Language]').value=document.documentElement.lang==='ar'?'Arabic':'English';
-      f.querySelector('input[name=_next]').value=new URL('thanks.html',location.href).href;
       var b=f.querySelector('button[type=submit]'); b.disabled=true; b.classList.add('is-sending'); b.querySelector('.submit-label').textContent=t('book.sending','Sending…');
       var wait=f.querySelector('.form__wait'); if(wait) wait.hidden=false;
-      // phone photos are often 3–10 MB: shrink before upload so sending is quick
+      // send in the background (no page reload), then go to the thank-you page
+      e.preventDefault();
+      var errEl=f.querySelector('.form__send-err'); if(errEl) errEl.style.display='';
       var big=file.files[0];
+      function send(){
+        var fd=new FormData(f);
+        fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
+          .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){if(!r.ok||!j.ok) throw new Error(j.error||r.status);});})
+          .then(function(){location.href=new URL('thanks.html',location.href).href;})
+          .catch(function(){
+            svcs.forEach(function(c){c.disabled=false;});
+            b.disabled=false; b.classList.remove('is-sending'); b.querySelector('.submit-label').textContent=t('book.submit','Send booking request');
+            if(wait) wait.hidden=true;
+            if(errEl){errEl.style.display='block'; errEl.scrollIntoView({behavior:'smooth',block:'center'});}
+          });
+      }
+      // phone photos are often 3–10 MB: shrink before upload so sending is quick
       if(big&&!f.dataset.shrunk&&/^image\//.test(big.type)&&big.size>400000){
-        e.preventDefault(); f.dataset.shrunk='1';
-        var done=false; function go(){if(done)return; done=true; HTMLFormElement.prototype.submit.call(f);}
+        f.dataset.shrunk='1';
+        var done=false; function go(){if(done)return; done=true; send();}
         setTimeout(go,5000);
         shrink(big,1600,0.82,function(small){
           if(small&&small.size<big.size){try{var dt=new DataTransfer();dt.items.add(new File([small],(big.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}));file.files=dt.files;}catch(err){}}
           go();
         });
-      }
+      } else send();
     });
     function shrink(fl,max,q,cb){
       try{
@@ -320,7 +330,7 @@
 
   <a class="wa-float" href="https://wa.me/962770288888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.4 3.6A11.8 11.8 0 0012 .1C5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg></a>
 
-  <script src="js/i18n.js?v=20261214"></script>
+  <script src="js/i18n.js?v=20261215"></script>
   <script src="js/main.js?v=20261212"></script>
 </body>
 </html>
