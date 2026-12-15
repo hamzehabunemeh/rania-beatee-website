@@ -2,12 +2,21 @@
 // Deploy command in Cloudflare can be just:  npx wrangler deploy
 {
   "name": "rania-beatee-website",
+  // Small script: handles the booking form at /api/booking, everything else is static.
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
+    "binding": "ASSETS",
+    // Only the booking endpoint runs the script; pages and images stay pure static.
+    "run_worker_first": ["/api/*"],
     // The site lives in the repo root; .assetsignore keeps .git, config and docs private.
     "directory": "./",
     // /booking serves booking.html, and /booking.html redirects to /booking.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
-  }
+  },
+  // Booking emails go out through Cloudflare Email Service (free when sent to a verified address).
+  "send_email": [
+    { "name": "EMAIL", "allowed_destination_addresses": ["raniabeaute2023@outlook.com"] }
+  ]
 }
