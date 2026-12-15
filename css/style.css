@@ -1232,3 +1232,5 @@ html[dir="rtl"] .ba-group__line { background: linear-gradient(270deg, var(--cham
 .header .container:has(.back-btn) .back-btn { margin-inline-end: -4px; }
 .header .container:has(.back-btn) .nav { gap: 28px; }
 @media (max-width: 1360px) { .header .container:has(.back-btn) .nav { gap: 20px; } }
+.ba-group__grid--three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .ba-group__grid--three { grid-template-columns: 1fr; } }
