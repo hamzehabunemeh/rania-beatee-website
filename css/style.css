@@ -1225,3 +1225,10 @@ html[dir="rtl"] .ba-group__line { background: linear-gradient(270deg, var(--cham
 @media (max-width: 900px) {
   .ba-group__grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
 }
+
+/* 2026-12-15: inner pages have a back arrow before the logo; tighten spacing so the
+   header fits inside the container instead of spilling past it on the right */
+.header .container:has(.back-btn) { gap: 16px; }
+.header .container:has(.back-btn) .back-btn { margin-inline-end: -4px; }
+.header .container:has(.back-btn) .nav { gap: 28px; }
+@media (max-width: 1360px) { .header .container:has(.back-btn) .nav { gap: 20px; } }
