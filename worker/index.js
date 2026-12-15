@@ -21,8 +21,8 @@ export default {
 
 async function handleBooking(request, env) {
   const wantsJson = (request.headers.get('accept') || '').includes('application/json');
-  const reply = (ok, status, error) => wantsJson
-    ? Response.json(ok ? { ok: true } : { ok: false, error }, { status })
+  const reply = (ok, status, error, code) => wantsJson
+    ? Response.json(ok ? { ok: true } : { ok: false, error, code }, { status })
     : ok ? Response.redirect(new URL('/thanks', request.url).href, 303)
          : new Response('Sorry, your request could not be sent. Please message us on WhatsApp: +962 77 028 8888', { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 
@@ -78,7 +78,7 @@ async function handleBooking(request, env) {
     await env.EMAIL.send(msg);
   } catch (e) {
     console.error('booking email failed', e && e.code, e && e.message);
-    return reply(false, 502, 'send_failed');
+    return reply(false, 502, 'send_failed', (e && e.code) || String((e && e.message) || '').slice(0, 120));
   }
   return reply(true, 200);
 }
