@@ -5,6 +5,8 @@
   // Small script: handles the booking form at /api/booking, everything else is static.
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Keep request logs and errors in the dashboard (Workers → rania-beatee-website → Logs).
+  "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
     // Only the booking endpoint runs the script; pages and images stay pure static.
