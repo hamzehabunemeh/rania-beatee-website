@@ -18,7 +18,21 @@
     "not_found_handling": "none"
   },
   // Booking emails go out through Cloudflare Email Service (free when sent to a verified address).
+  // Booking emails go to Rania; sign-in codes for the admin panel go to the admin emails below.
+  // Every address here must be a verified destination in Email Routing.
   "send_email": [
-    { "name": "EMAIL", "allowed_destination_addresses": ["raniabeaute2023@outlook.com"] }
+    { "name": "EMAIL", "allowed_destination_addresses": ["raniabeaute2023@outlook.com", "hamzehabunemeh@gmail.com"] }
+  ],
+  "vars": {
+    // Who can sign in to raniabeaute.co/admin (comma-separated).
+    "ADMIN_EMAILS": "hamzehabunemeh@gmail.com",
+    // Where the admin panel saves (the site's own repository; a push to main deploys the site).
+    "GITHUB_REPO": "hamzehabunemeh/rania-beatee-website",
+    "GITHUB_BRANCH": "main"
+  },
+  // Slows down guessing of sign-in codes (per email, per minute).
+  "ratelimits": [
+    { "name": "ADMIN_LIMITER", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
   ]
+  // GITHUB_TOKEN is a secret set in the dashboard (Settings → Variables and Secrets), never in this file.
 }

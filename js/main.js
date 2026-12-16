@@ -25,7 +25,9 @@
     doc.dir = l === "ar" ? "rtl" : "ltr";
     i18nEls.forEach(function (el) {
       var key = el.dataset.i18n;
-      el.innerHTML = l === "ar" && AR[key] != null ? AR[key] : el.dataset.en;
+      /* data-ar-text: plain Arabic text written in the page itself (catalogue items from the admin panel) */
+      if (l === "ar" && el.dataset.arText) el.textContent = el.dataset.arText;
+      else el.innerHTML = l === "ar" && AR[key] != null ? AR[key] : el.dataset.en;
     });
     $$("[data-i18n-ph]").forEach(function (el) {
       var key = el.dataset.i18nPh;

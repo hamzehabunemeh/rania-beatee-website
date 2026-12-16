@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rania Beauté · لوحة التحكم</title>
+  <meta name="theme-color" content="#B50438">
+  <link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rania Admin">
+  <link rel="manifest" href="/admin/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css?v=1">
+  <script>try{if(localStorage.getItem('rb-admin-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+</head>
+<body>
+  <div id="boot" class="boot"><div class="boot__logo">RANIA BEAUTÉ</div></div>
+
+  <!-- Sign in -->
+  <main id="login" class="login" hidden>
+    <div class="login__card">
+      <div class="login__logo">RANIA BEAUTÉ</div>
+      <p class="login__sub" data-t="dash">لوحة التحكم</p>
+      <form id="f-email" class="login__form" novalidate>
+        <label class="field"><span data-t="email">الإيميل</span>
+          <input id="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label>
+        <button class="btn btn--primary" type="submit" data-t="sendCode">أرسلي رمز الدخول</button>
+      </form>
+      <form id="f-code" class="login__form" novalidate hidden>
+        <p class="login__hint" id="code-hint"></p>
+        <label class="field"><span data-t="code">رمز الدخول</span>
+          <input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required></label>
+        <button class="btn btn--primary" type="submit" data-t="signIn">دخول</button>
+        <div class="login__links"><button type="button" class="link" id="resend" data-t="resend">أرسلي رمز جديد</button><button type="button" class="link" id="change-email" data-t="changeEmail">تغيير الإيميل</button></div>
+      </form>
+      <p class="login__err" id="login-err" role="alert"></p>
+      <button type="button" class="lang-btn" data-lang-toggle>English</button>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="top">
+      <div class="top__brand"><span class="top__logo">RANIA BEAUTÉ</span><span class="top__sub" data-t="dash">لوحة التحكم</span></div>
+      <div class="top__actions">
+        <button type="button" class="chip-btn" data-lang-toggle>English</button>
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+      </div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="closet" class="is-on">Closet</button>
+      <button type="button" role="tab" data-tab="unseen">Unseen</button>
+    </nav>
+    <div id="install" class="install" hidden></div>
+    <main id="view" class="view"></main>
+    <div class="savebar" id="savebar" hidden>
+      <div class="savebar__inner">
+        <span class="savebar__msg" id="save-msg"></span>
+        <button type="button" class="btn btn--ghost" id="discard" data-t="discard">تراجع</button>
+        <button type="button" class="btn btn--primary" id="save" data-t="save">حفظ ونشر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet" hidden><div class="sheet__backdrop" data-close></div><div class="sheet__panel" role="dialog" aria-modal="true"><div class="sheet__grab"></div><div id="sheet-body"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <script src="/admin/admin.js?v=1"></script>
+</body>
+</html>
