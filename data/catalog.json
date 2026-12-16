@@ -1,6 +1,6 @@
 {
- "version": 2,
- "updatedAt": "2026-12-16T14:41:15.392Z",
+ "version": 3,
+ "updatedAt": "2026-12-16T19:18:43.615Z",
  "closet": {
   "sections": [
    {
@@ -19,12 +19,6 @@
      {
       "full": "assets/img/closet/dress-02.jpg",
       "sm": "assets/img/closet/dress-02-sm.webp",
-      "w": 525,
-      "h": 700
-     },
-     {
-      "full": "assets/img/closet/dress-03.jpg",
-      "sm": "assets/img/closet/dress-03-sm.webp",
       "w": 525,
       "h": 700
      },
