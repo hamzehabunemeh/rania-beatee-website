@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updatedAt": "2026-12-16T13:58:02.389Z",
+ "version": 2,
+ "updatedAt": "2026-12-16T14:41:15.392Z",
  "closet": {
   "sections": [
    {
@@ -226,12 +226,6 @@
      {
       "full": "assets/img/closet/everyday-18.jpg",
       "sm": "assets/img/closet/everyday-18-sm.webp",
-      "w": 640,
-      "h": 700
-     },
-     {
-      "full": "assets/img/closet/everyday-19.jpg",
-      "sm": "assets/img/closet/everyday-19-sm.webp",
       "w": 640,
       "h": 700
      },
