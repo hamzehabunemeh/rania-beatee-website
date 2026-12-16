@@ -1,0 +1,653 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-16T13:58:02.389Z",
+ "closet": {
+  "sections": [
+   {
+    "id": "dresses",
+    "key": "closet.t1",
+    "en": "Dresses",
+    "ar": "فساتين",
+    "code": "Dress",
+    "items": [
+     {
+      "full": "assets/img/closet/dress-01.jpg",
+      "sm": "assets/img/closet/dress-01-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-02.jpg",
+      "sm": "assets/img/closet/dress-02-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-03.jpg",
+      "sm": "assets/img/closet/dress-03-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-04.jpg",
+      "sm": "assets/img/closet/dress-04-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-05.jpg",
+      "sm": "assets/img/closet/dress-05-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-06.jpg",
+      "sm": "assets/img/closet/dress-06-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-07.jpg",
+      "sm": "assets/img/closet/dress-07-sm.webp",
+      "w": 494,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-08.jpg",
+      "sm": "assets/img/closet/dress-08-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-09.jpg",
+      "sm": "assets/img/closet/dress-09-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-10.jpg",
+      "sm": "assets/img/closet/dress-10-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-11.jpg",
+      "sm": "assets/img/closet/dress-11-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-12.jpg",
+      "sm": "assets/img/closet/dress-12-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-13.jpg",
+      "sm": "assets/img/closet/dress-13-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-14.jpg",
+      "sm": "assets/img/closet/dress-14-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-15.jpg",
+      "sm": "assets/img/closet/dress-15-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-16.jpg",
+      "sm": "assets/img/closet/dress-16-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/dress-17.jpg",
+      "sm": "assets/img/closet/dress-17-sm.webp",
+      "w": 525,
+      "h": 700
+     }
+    ]
+   },
+   {
+    "id": "everyday",
+    "key": "closet.t2",
+    "en": "Everyday pieces",
+    "ar": "قطع يومية",
+    "code": "Everyday",
+    "items": [
+     {
+      "full": "assets/img/closet/everyday-01.jpg",
+      "sm": "assets/img/closet/everyday-01-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-02.jpg",
+      "sm": "assets/img/closet/everyday-02-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-03.jpg",
+      "sm": "assets/img/closet/everyday-03-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-04.jpg",
+      "sm": "assets/img/closet/everyday-04-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-05.jpg",
+      "sm": "assets/img/closet/everyday-05-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-06.jpg",
+      "sm": "assets/img/closet/everyday-06-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-07.jpg",
+      "sm": "assets/img/closet/everyday-07-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-08.jpg",
+      "sm": "assets/img/closet/everyday-08-sm.webp",
+      "w": 466,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-09.jpg",
+      "sm": "assets/img/closet/everyday-09-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-10.jpg",
+      "sm": "assets/img/closet/everyday-10-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-11.jpg",
+      "sm": "assets/img/closet/everyday-11-sm.webp",
+      "w": 700,
+      "h": 583
+     },
+     {
+      "full": "assets/img/closet/everyday-12.jpg",
+      "sm": "assets/img/closet/everyday-12-sm.webp",
+      "w": 583,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-13.jpg",
+      "sm": "assets/img/closet/everyday-13-sm.webp",
+      "w": 700,
+      "h": 583
+     },
+     {
+      "full": "assets/img/closet/everyday-14.jpg",
+      "sm": "assets/img/closet/everyday-14-sm.webp",
+      "w": 700,
+      "h": 640
+     },
+     {
+      "full": "assets/img/closet/everyday-15.jpg",
+      "sm": "assets/img/closet/everyday-15-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-16.jpg",
+      "sm": "assets/img/closet/everyday-16-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-17.jpg",
+      "sm": "assets/img/closet/everyday-17-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-18.jpg",
+      "sm": "assets/img/closet/everyday-18-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-19.jpg",
+      "sm": "assets/img/closet/everyday-19-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-20.jpg",
+      "sm": "assets/img/closet/everyday-20-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-21.jpg",
+      "sm": "assets/img/closet/everyday-21-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-22.jpg",
+      "sm": "assets/img/closet/everyday-22-sm.webp",
+      "w": 566,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-23.jpg",
+      "sm": "assets/img/closet/everyday-23-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-24.jpg",
+      "sm": "assets/img/closet/everyday-24-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-25.jpg",
+      "sm": "assets/img/closet/everyday-25-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-26.jpg",
+      "sm": "assets/img/closet/everyday-26-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-27.jpg",
+      "sm": "assets/img/closet/everyday-27-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-28.jpg",
+      "sm": "assets/img/closet/everyday-28-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-29.jpg",
+      "sm": "assets/img/closet/everyday-29-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-30.jpg",
+      "sm": "assets/img/closet/everyday-30-sm.webp",
+      "w": 553,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-31.jpg",
+      "sm": "assets/img/closet/everyday-31-sm.webp",
+      "w": 666,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-32.jpg",
+      "sm": "assets/img/closet/everyday-32-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-33.jpg",
+      "sm": "assets/img/closet/everyday-33-sm.webp",
+      "w": 640,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-34.jpg",
+      "sm": "assets/img/closet/everyday-34-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-35.jpg",
+      "sm": "assets/img/closet/everyday-35-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-36.jpg",
+      "sm": "assets/img/closet/everyday-36-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-37.jpg",
+      "sm": "assets/img/closet/everyday-37-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-38.jpg",
+      "sm": "assets/img/closet/everyday-38-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-39.jpg",
+      "sm": "assets/img/closet/everyday-39-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-40.jpg",
+      "sm": "assets/img/closet/everyday-40-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-41.jpg",
+      "sm": "assets/img/closet/everyday-41-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-42.jpg",
+      "sm": "assets/img/closet/everyday-42-sm.webp",
+      "w": 515,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-43.jpg",
+      "sm": "assets/img/closet/everyday-43-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-44.jpg",
+      "sm": "assets/img/closet/everyday-44-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-45.jpg",
+      "sm": "assets/img/closet/everyday-45-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-46.jpg",
+      "sm": "assets/img/closet/everyday-46-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-47.jpg",
+      "sm": "assets/img/closet/everyday-47-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/everyday-48.jpg",
+      "sm": "assets/img/closet/everyday-48-sm.webp",
+      "w": 525,
+      "h": 700
+     }
+    ]
+   },
+   {
+    "id": "occasions",
+    "key": "closet.t3",
+    "en": "Occasions",
+    "ar": "مناسبات",
+    "code": "Occasion",
+    "items": [
+     {
+      "full": "assets/img/closet/occasion-01.jpg",
+      "sm": "assets/img/closet/occasion-01-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-02.jpg",
+      "sm": "assets/img/closet/occasion-02-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-03.jpg",
+      "sm": "assets/img/closet/occasion-03-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-04.jpg",
+      "sm": "assets/img/closet/occasion-04-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-05.jpg",
+      "sm": "assets/img/closet/occasion-05-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-06.jpg",
+      "sm": "assets/img/closet/occasion-06-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-07.jpg",
+      "sm": "assets/img/closet/occasion-07-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-08.jpg",
+      "sm": "assets/img/closet/occasion-08-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-09.jpg",
+      "sm": "assets/img/closet/occasion-09-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-10.jpg",
+      "sm": "assets/img/closet/occasion-10-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-11.jpg",
+      "sm": "assets/img/closet/occasion-11-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-12.jpg",
+      "sm": "assets/img/closet/occasion-12-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-13.jpg",
+      "sm": "assets/img/closet/occasion-13-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-14.jpg",
+      "sm": "assets/img/closet/occasion-14-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-15.jpg",
+      "sm": "assets/img/closet/occasion-15-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-16.jpg",
+      "sm": "assets/img/closet/occasion-16-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-17.jpg",
+      "sm": "assets/img/closet/occasion-17-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-18.jpg",
+      "sm": "assets/img/closet/occasion-18-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-19.jpg",
+      "sm": "assets/img/closet/occasion-19-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-20.jpg",
+      "sm": "assets/img/closet/occasion-20-sm.webp",
+      "w": 604,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-21.jpg",
+      "sm": "assets/img/closet/occasion-21-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-22.jpg",
+      "sm": "assets/img/closet/occasion-22-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-23.jpg",
+      "sm": "assets/img/closet/occasion-23-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-24.jpg",
+      "sm": "assets/img/closet/occasion-24-sm.webp",
+      "w": 533,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-25.jpg",
+      "sm": "assets/img/closet/occasion-25-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-26.jpg",
+      "sm": "assets/img/closet/occasion-26-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-27.jpg",
+      "sm": "assets/img/closet/occasion-27-sm.webp",
+      "w": 525,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-28.jpg",
+      "sm": "assets/img/closet/occasion-28-sm.webp",
+      "w": 467,
+      "h": 700
+     },
+     {
+      "full": "assets/img/closet/occasion-29.jpg",
+      "sm": "assets/img/closet/occasion-29-sm.webp",
+      "w": 525,
+      "h": 700
+     }
+    ]
+   }
+  ]
+ },
+ "unseen": {
+  "items": [
+   {
+    "full": "assets/img/unseen/unseen-01.jpg",
+    "sm": "assets/img/unseen/unseen-01-sm.webp",
+    "w": 700,
+    "h": 700,
+    "nameEn": "Dark Brown & Honey Blonde",
+    "nameAr": "بني غامق وأشقر عسلي",
+    "typeEn": "Straight · Bulk hair",
+    "typeAr": "ناعم · شعر خام (Bulk)"
+   },
+   {
+    "full": "assets/img/unseen/unseen-02.jpg",
+    "sm": "assets/img/unseen/unseen-02-sm.webp",
+    "w": 700,
+    "h": 700,
+    "nameEn": "Chocolate Brown",
+    "nameAr": "بني شوكولا",
+    "typeEn": "Curly · Keratin tips",
+    "typeAr": "كيرلي · روابط كيراتين"
+   },
+   {
+    "full": "assets/img/unseen/unseen-03.jpg",
+    "sm": "assets/img/unseen/unseen-03-sm.webp",
+    "w": 700,
+    "h": 700,
+    "nameEn": "Copper Auburn",
+    "nameAr": "نحاسي",
+    "typeEn": "Straight · Keratin tips",
+    "typeAr": "ناعم · روابط كيراتين"
+   },
+   {
+    "full": "assets/img/unseen/unseen-04.jpg",
+    "sm": "assets/img/unseen/unseen-04-sm.webp",
+    "w": 700,
+    "h": 700,
+    "nameEn": "Golden Caramel Ombré",
+    "nameAr": "أومبريه كراميل ذهبي",
+    "typeEn": "Wavy · Keratin tips",
+    "typeAr": "مموّج · روابط كيراتين"
+   },
+   {
+    "full": "assets/img/unseen/unseen-05.jpg",
+    "sm": "assets/img/unseen/unseen-05-sm.webp",
+    "w": 700,
+    "h": 700,
+    "nameEn": "Natural Black",
+    "nameAr": "أسود طبيعي",
+    "typeEn": "Wavy · Keratin tips",
+    "typeAr": "مموّج · روابط كيراتين"
+   }
+  ]
+ }
+}

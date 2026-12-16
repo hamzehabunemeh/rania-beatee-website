@@ -16,6 +16,7 @@ wrangler.toml
 .dev.vars*
 .env*
 
+
 # Worker source code (runs on Cloudflare, must not be downloadable)
 worker
 

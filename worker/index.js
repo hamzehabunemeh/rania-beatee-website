@@ -1,6 +1,9 @@
 // Rania Beauté Worker: serves the static site, and handles the booking form.
 // POST /api/booking  ->  emails the request to Rania through Cloudflare Email Service.
+// /api/admin/*  ->  the shop admin panel (see worker/admin.js).
 // Everything else is served from the static assets as before.
+
+import { handleAdmin } from './admin.js';
 
 const TO = 'raniabeaute2023@outlook.com';
 const FROM = { email: 'bookings@raniabeaute.co', name: 'Rania Beauté Website' };
@@ -15,6 +18,7 @@ export default {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
       return handleBooking(request, env);
     }
+    if (url.pathname.startsWith('/api/admin/')) return handleAdmin(request, env, ctx, url.pathname.slice('/api/admin/'.length));
     return env.ASSETS.fetch(request);
   },
 };
