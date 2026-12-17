@@ -22,6 +22,7 @@ window.RB_AR = {
   "about.stat1": "متابعة على إنستغرام",
   "about.stat2": "دول",
   "about.stat3": "خدمة",
+  "about.stat4": "شهادة",
 
   "services.eyebrow": "الخدمات",
   "services.title": "فنّ <em>الكمال</em> الهادئ",
