@@ -173,6 +173,10 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       var t = e.target;
+      /* A very tall element (the booking form) can never show 15% of itself
+         on a phone with larger text, so it would stay invisible. Reveal it
+         once it fills a good part of the screen instead. */
+      if (e.intersectionRatio < 0.15 && e.intersectionRect.height < window.innerHeight * 0.25) return;
       /* The portrait frame starts fully clipped, and a fully clipped element
          never counts as intersecting, so we watch its wrapper instead. */
       if (t.classList.contains("about__photo")) {
@@ -183,7 +187,21 @@
       }
       io.unobserve(t);
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: [0, 0.05, 0.1, 0.15, 0.25, 0.5], rootMargin: "0px 0px -6% 0px" });
+  /* Safety net: anything already on screen after scrolling stops is shown,
+     even if the observer missed it (old iOS versions, zoomed text). */
+  var revealTimer;
+  function revealOnScreen() {
+    $$(".reveal:not(.is-in), .split:not(.is-in)").forEach(function (el) {
+      if (el.closest(".hero")) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add("is-in"); io.unobserve(el); }
+    });
+  }
+  window.addEventListener("scroll", function () {
+    clearTimeout(revealTimer); revealTimer = setTimeout(revealOnScreen, 400);
+  }, { passive: true });
+  setTimeout(revealOnScreen, 2500);
   function observeReveals() {
     $$(".reveal:not(.is-in), .split:not(.is-in)").forEach(function (el) {
       if (el.closest(".hero")) return;
