@@ -1278,3 +1278,8 @@ html[dir="rtl"] .ba-group__line { background: linear-gradient(270deg, var(--cham
 @media (max-width: 520px) { .page-hero--compact .lbl-long { display: none; } .page-hero--compact .lbl-short { display: inline; } }
 .section--tight-top .cat-chips { margin-bottom: clamp(28px, 4vw, 48px); }
 .section--tight-top .cat-sec:first-of-type .cat-sec__head { margin-bottom: clamp(22px, 3vw, 36px); }
+/* Unseen: same short header as Closet; logo smaller so products show on the first screen */
+.unseen-hero.page-hero--compact .unseen-hero__logo { margin: 8px auto 14px; max-width: min(420px, 70vw); }
+.unseen-hero.page-hero--compact .hero__ctas { justify-content: center; }
+@media (max-width: 520px) { .unseen-hero.page-hero--compact .unseen-hero__logo { margin-top: 0; max-width: 62vw; } }
+.unseen-hero.page-hero--compact .lead { margin: 0 auto; }
