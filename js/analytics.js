@@ -2,7 +2,7 @@
 // Measurement ID from Google Analytics → Admin → Data streams.
 (function () {
   "use strict";
-  var ID = "G-XXXXXXXXXX";
+  var ID = "G-VVDHR160FC";
   if (!/^(www\.)?raniabeaute\.co$/.test(location.hostname)) return;
 
   window.dataLayer = window.dataLayer || [];
